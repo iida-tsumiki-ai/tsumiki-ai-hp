@@ -10,7 +10,7 @@
  *
  * variant:
  *   - "normal" = ロードマップ／Lv1／Lv2 用。主CTA=講座関連
- *   - "subreader" = Lv3／Lv4 用。主CTA=AI駆動経営伴走支援への誘導
+ *   - "subreader" = Lv3／Lv4 用。主CTA=AI経営伴走支援への誘導
  *
  * GWS/MS365 タブは E3（Lv1）専用なので、本テンプレでは扱わず Lv1 ページ側で実装する。
  */
@@ -122,7 +122,7 @@ const seriesCourses = [
     level: "roadmap" as const,
     badge: "Roadmap",
     title: "ロードマップ講座",
-    tagline: "4ステージで読み解く、AI駆動経営の全体像",
+    tagline: "4ステージで読み解く、AI経営の全体像",
     href: "/courses/roadmap/",
   },
   {
@@ -149,7 +149,7 @@ const seriesCourses = [
   {
     level: "lv4" as const,
     badge: "Lv4",
-    title: "AI駆動経営へ",
+    title: "AI経営へ",
     tagline: "AI内製で進化し続ける会社",
     href: "/courses/lv4/",
   },
@@ -353,7 +353,7 @@ const otherCourses = seriesCourses.filter((c) => c.level !== currentLevel);
         <p class="sec-kicker">シリーズの他の講座</p>
         <h2 class="sec-title">4ステージを、1段ずつ。</h2>
         <p class="sec-lead">
-          ツミキAI 経営者講座は、ロードマップ＋Lv1〜Lv4 の5講座で AI駆動経営の全体をカバーしています。
+          ツミキAI 経営者講座は、ロードマップ＋Lv1〜Lv4 の5講座で AI経営の全体をカバーしています。
         </p>
       </header>
       <ul class="series-grid">
@@ -378,7 +378,7 @@ const otherCourses = seriesCourses.filter((c) => c.level !== currentLevel);
   <div class="course-container final-cta">
     <h2 class="final-title">最後に、次の一歩を選んでください。</h2>
     <p class="final-lead">
-      迷ったら、まず無料の AI駆動経営診断（10問・3分）で現在地を確かめるところから。
+      迷ったら、まず無料の AI経営診断（10問・3分）で現在地を確かめるところから。
     </p>
     <div class="final-ctas">
       <a class={`btn btn-lg ${variant === "subreader" ? "btn-accent" : "btn-primary"}`} href={ctaPrimary.href} target={ctaPrimary.href.startsWith("http") ? "_blank" : undefined} rel={ctaPrimary.href.startsWith("http") ? "noopener noreferrer" : undefined}>

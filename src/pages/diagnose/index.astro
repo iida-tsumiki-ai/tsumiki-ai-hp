@@ -1,14 +1,14 @@
 ---
 /**
- * AI駆動経営診断 v1.2（旧 DX診断 / 2026-05-03 改名）
+ * AI経営診断 v1.2（旧 DX診断 / 2026-05-03 改名）
  * 試作 03_デザイン・アセット/試作/diagnose_v1.html を Astro 化（2026-04-28）
  * Layout（SiteHeader / SiteFooter）を共有することで他ページと統一感を確保。
  *
  * 改名の経緯（2026-05-03）:
- *   旧「DX診断」をブランドコア「AI駆動経営」に揃えて改名。
- *   サブタイトルで「DX度＋AI駆動経営までの距離がわかる」を明示し、
+ *   旧「DX診断」をブランドコア「AI経営」に揃えて改名。
+ *   サブタイトルで「DX度＋AI経営までの距離がわかる」を明示し、
  *   DXキーワード（SEO・経営者の入りやすさ）も維持。
- *   結果画面の「DX Lv ◯／AI駆動経営まで残り ◯段」は継続表示。
+ *   結果画面の「DX Lv ◯／AI経営まで残り ◯段」は継続表示。
  *
  * 本実装の改良ポイント:
  *   - 試作の独自 nav を削除し、Layout の SiteHeader を使用
@@ -20,8 +20,8 @@ import InlineIcon from "../../components/InlineIcon.astro";
 ---
 
 <Layout
-  title="AI駆動経営診断 — DX度＋AI駆動経営までの距離がわかる｜ツミキAI"
-  description="10問・3分で自社のDX Lvと、AI駆動経営まで残り何段かがわかる無料診断。メール登録不要。"
+  title="AI経営診断 — DX度＋AI経営までの距離がわかる｜ツミキAI"
+  description="10問・3分で自社のDX Lvと、AI経営まで残り何段かがわかる無料診断。メール登録不要。"
 >
   <main class="diagnose-page">
     <!-- ========== 画面1: イントロ ========== -->
@@ -30,11 +30,11 @@ import InlineIcon from "../../components/InlineIcon.astro";
         <div class="container">
           <span class="eyebrow">所要 3分 / 10問</span>
           <h1>
-            DX → AI駆動経営、<br />
+            DX → AI経営、<br />
             <span class="accent">あと何段？</span>
           </h1>
           <p class="intro-lead">
-            10問に答えるだけで、自社の <strong>DX Lv（現在地）</strong> と、<strong>AI駆動経営まで残り何段か</strong>がわかります。無料で、メール登録も不要です。
+            10問に答えるだけで、自社の <strong>DX Lv（現在地）</strong> と、<strong>AI経営まで残り何段か</strong>がわかります。無料で、メール登録も不要です。
           </p>
           <button class="diag-btn diag-btn-accent diag-btn-lg" onclick="showScreen('quiz')">診断をはじめる</button>
           <div class="intro-meta">
@@ -57,8 +57,8 @@ import InlineIcon from "../../components/InlineIcon.astro";
             </div>
             <div class="benefit-card">
               <div class="benefit-num">02</div>
-              <h3>AI駆動経営まで残り◯段</h3>
-              <p>「❶❷ DX領域 → ❸❹ AI領域」の連続体上に、自社の位置と AI駆動経営までの距離を可視化します。</p>
+              <h3>AI経営まで残り◯段</h3>
+              <p>「❶❷ DX領域 → ❸❹ AI領域」の連続体上に、自社の位置と AI経営までの距離を可視化します。</p>
             </div>
             <div class="benefit-card">
               <div class="benefit-num">03</div>
@@ -75,7 +75,7 @@ import InlineIcon from "../../components/InlineIcon.astro";
       <section class="quiz">
         <div class="progress-bar">
           <div class="container progress-inner">
-            <span>AI駆動経営診断</span>
+            <span>AI経営診断</span>
             <div class="progress-track">
               <div class="progress-fill" id="progress-fill"></div>
             </div>
@@ -110,7 +110,7 @@ import InlineIcon from "../../components/InlineIcon.astro";
 
           <!-- 4ステージマップ -->
           <div class="stage-map">
-            <div class="stage-map-title">DX → AI駆動経営 の道のり</div>
+            <div class="stage-map-title">DX → AI経営 の道のり</div>
             <div class="stage-map-sub">❶❷ DX領域 → ❸❹ AI領域 / あなたの現在地</div>
             <div class="stage-track">
               <div class="stage-line"></div>
@@ -173,7 +173,7 @@ import InlineIcon from "../../components/InlineIcon.astro";
 </Layout>
 
 <style is:global>
-  /* AI駆動経営診断ページ専用スタイル — diagnose-page スコープで他ページに影響しないようにする */
+  /* AI経営診断ページ専用スタイル — diagnose-page スコープで他ページに影響しないようにする */
   .diagnose-page * { box-sizing: border-box; }
 
   .diagnose-page .container {
@@ -977,8 +977,8 @@ import InlineIcon from "../../components/InlineIcon.astro";
   const LEVELS = {
     1: {
       name: 'Lv 1',
-      headline: 'DX領域 ❶ / AI駆動経営まで残り3段',
-      state: '紙・口頭のやり取りが中心。デジタル化の起点（DX領域）に立っています。まずは「AI／DXで何ができるか」を知るところから。全社一斉ではなく、1部門だけの小さな一歩でOK。<strong>DXで遅れた会社こそ、AI駆動経営で先に着けるポジション</strong>です。',
+      headline: 'DX領域 ❶ / AI経営まで残り3段',
+      state: '紙・口頭のやり取りが中心。デジタル化の起点（DX領域）に立っています。まずは「AI／DXで何ができるか」を知るところから。全社一斉ではなく、1部門だけの小さな一歩でOK。<strong>DXで遅れた会社こそ、AI経営で先に着けるポジション</strong>です。',
       mainStageIndex: 0,
       actions: [
         'クラウド基盤（GWS または MS365）を契約する',
@@ -989,7 +989,7 @@ import InlineIcon from "../../components/InlineIcon.astro";
     },
     2: {
       name: 'Lv 2',
-      headline: 'DX領域 ❷ / AI駆動経営まで残り2段',
+      headline: 'DX領域 ❷ / AI経営まで残り2段',
       state: '全社共通基盤はあるが、AIを触る人と触らない人に分かれている。部門をまたぐとデータが断絶。このフェーズの課題は "会話止まり" から "業務の仕組みに組み込む" への移行。ここを越えると、❸AI領域（戦略を描く）に入ります。',
       mainStageIndex: 1,
       actions: [
@@ -1001,8 +1001,8 @@ import InlineIcon from "../../components/InlineIcon.astro";
     },
     3: {
       name: 'Lv 3',
-      headline: 'AI領域 ❸ / AI駆動経営まで残り1段',
-      state: '全社でAI活用が底上げされ、個別効率化は進んだ。<strong>ここから先がAI駆動経営の本領</strong>。基幹系が古く連携できず、データが散在しているのが典型課題。組織設計・基幹系再選定のレイヤーで、戦略を描き直すフェーズです。',
+      headline: 'AI領域 ❸ / AI経営まで残り1段',
+      state: '全社でAI活用が底上げされ、個別効率化は進んだ。<strong>ここから先がAI経営の本領</strong>。基幹系が古く連携できず、データが散在しているのが典型課題。組織設計・基幹系再選定のレイヤーで、戦略を描き直すフェーズです。',
       mainStageIndex: 2,
       actions: [
         '基幹系ツールを API・MCP対応基準で再選定する',
@@ -1013,8 +1013,8 @@ import InlineIcon from "../../components/InlineIcon.astro";
     },
     4: {
       name: 'Lv 4',
-      headline: 'AI領域 ❹ / AI駆動経営の達成域',
-      state: 'データ活用と自動化が進み、組織としての内製化が視野に入っています。ここから先は、外部ベンダーに依存しない自走体制（=AI駆動経営の本格運用）へ。ツミキAIから自走していただく最終フェーズです。',
+      headline: 'AI領域 ❹ / AI経営の達成域',
+      state: 'データ活用と自動化が進み、組織としての内製化が視野に入っています。ここから先は、外部ベンダーに依存しない自走体制（=AI経営の本格運用）へ。ツミキAIから自走していただく最終フェーズです。',
       mainStageIndex: 3,
       actions: [
         '業務をエージェントに任せる仕組みを構築（自律化）',
@@ -1035,18 +1035,18 @@ import InlineIcon from "../../components/InlineIcon.astro";
   const PRODUCTS = {
     Lv1: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'ロードマップ講座（無料）＋ Lv1講座（メンバーシップ）', stageTag: 'STAGE ❶ 土台を組む', price: '無料 + 月3,000', priceUnit: '円（経営者メンバーシップで Lv1〜Lv4 全講座読み放題 / GWS・MS365版同梱）', desc: 'まず無料のロードマップ講座で全体像を掴み、メンバーシップ加入で Lv1講座から読み始め "Lv2到達チェックリスト7項目" を具体化。経営者自身が「何から手をつければいいか」を自分の言葉で語れる状態を作ります。', primaryCta: 'ロードマップ講座を読む', secondaryCta: 'Lv1講座の詳細', primaryHref: '/courses/roadmap/', secondaryHref: '/courses/lv1/' },
     Lv2: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv2講座（Lv1未読ならロードマップ講座と併読）', stageTag: 'STAGE ❷ 活用を広げる', price: '月 3,000', priceUnit: '円（経営者メンバーシップ・読了35分 / GWS・MS365版同梱）', desc: 'AI活用の全社底上げ／業務棚卸し／ミニアプリの型を、読了35分で経営者自身が掴める note 有料記事。メンバーシップ加入で Lv1〜Lv4 全講座が読み放題に。Lv3到達チェックリストを卒業条件として掲載。', primaryCta: 'Lv2講座の詳細', secondaryCta: 'ロードマップ講座（無料）', primaryHref: '/courses/lv2/', secondaryHref: '/courses/roadmap/' },
-    Lv3: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv3講座（★副読本）＋ AI駆動経営伴走支援（戦略再設計フェーズ）', stageTag: 'STAGE ❸ 戦略を描く', price: '月3,000 + 月10〜30万', priceUnit: '（Lv3講座はメンバーシップ・伴走支援副読本／伴走支援は C カテゴリ主力）', desc: 'Lv3は講義で完結しない領域です。メンバーシップ加入のLv3講座で戦略原則を押さえてから、AI駆動経営伴走支援（戦略再設計フェーズ）で基幹系再選定／組織役割設計を自社の文脈で実装していきます。', primaryCta: '★ AI駆動経営伴走支援の無料相談', secondaryCta: 'Lv3講座（副読本）の詳細', primaryHref: '/support/', secondaryHref: '/courses/lv3/' },
-    Lv4: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv4講座（事例集）＋ AI駆動経営伴走支援', stageTag: 'STAGE ❹ AI駆動経営へ', price: '月3,000 + 月10〜30万', priceUnit: '（Lv4講座はメンバーシップ・事例集／伴走支援は C カテゴリ主力）', desc: 'Lv4はvisionと事例集の領域。Lv4講座は AI駆動経営伴走支援を自走した会社のインタビュー集として設計されており、「自社が次に何を目指せば良いか」の参照点になります。本格的な内製化にはAI駆動経営伴走支援を。', primaryCta: '★ AI駆動経営伴走支援の無料相談', secondaryCta: 'Lv4講座（事例集）の詳細', primaryHref: '/support/', secondaryHref: '/courses/lv4/' },
+    Lv3: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv3講座（★副読本）＋ AI経営伴走支援（戦略再設計フェーズ）', stageTag: 'STAGE ❸ 戦略を描く', price: '月3,000 + 月10〜30万', priceUnit: '（Lv3講座はメンバーシップ・伴走支援副読本／伴走支援は C カテゴリ主力）', desc: 'Lv3は講義で完結しない領域です。メンバーシップ加入のLv3講座で戦略原則を押さえてから、AI経営伴走支援（戦略再設計フェーズ）で基幹系再選定／組織役割設計を自社の文脈で実装していきます。', primaryCta: '★ AI経営伴走支援の無料相談', secondaryCta: 'Lv3講座（副読本）の詳細', primaryHref: '/support/', secondaryHref: '/courses/lv3/' },
+    Lv4: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv4講座（事例集）＋ AI経営伴走支援', stageTag: 'STAGE ❹ AI経営へ', price: '月3,000 + 月10〜30万', priceUnit: '（Lv4講座はメンバーシップ・事例集／伴走支援は C カテゴリ主力）', desc: 'Lv4はvisionと事例集の領域。Lv4講座は AI経営伴走支援を自走した会社のインタビュー集として設計されており、「自社が次に何を目指せば良いか」の参照点になります。本格的な内製化にはAI経営伴走支援を。', primaryCta: '★ AI経営伴走支援の無料相談', secondaryCta: 'Lv4講座（事例集）の詳細', primaryHref: '/support/', secondaryHref: '/courses/lv4/' },
     TR1: { category: 'B', catLabel: 'B. 組織に入れる', name: '❶入門研修（担当者向け）', stageTag: 'STAGE ❶ 土台を組む', price: '10', priceUnit: '万円 / 半日', desc: '担当者チームが集まって受講する半日研修。Claude・ChatGPT基礎と個人プロンプト集を一気に作ります。経営者が「組織に共通言語を入れたい」タイミングで。', primaryCta: '入門研修の詳細', secondaryCta: '研修プログラム一覧', primaryHref: '/training/', secondaryHref: '/training/' },
     TR2: { category: 'B', catLabel: 'B. 組織に入れる', name: '❷実践研修（担当者向け）', stageTag: 'STAGE ❷ 活用を広げる', price: '25', priceUnit: '万円 / 日', desc: 'チーム向け1日研修。共通プロンプト＋GAS入門で、現場が自走できる状態を作ります。Lv2で組織展開を本格化するタイミングで。', primaryCta: '実践研修の詳細', secondaryCta: '研修プログラム一覧', primaryHref: '/training/', secondaryHref: '/training/' },
-    B: { category: 'C', catLabel: 'C. 一緒に実行する', name: '★ AI駆動経営伴走支援（主力）', stageTag: 'Lv1-Lv4 共通 / 現在地に応じた進め方', price: '月 10〜30', priceUnit: '万円 / 半年で自走', desc: '社外CTOとして戦略→実装→運用→自走まで一気通貫で伴走します。Lv1なら導入設計・初期学習、Lv2なら業務棚卸し・全社展開、Lv3なら基幹系再選定・組織役割設計、Lv4なら自律運用と内製化──現在地に応じた進め方で、最終的にAI駆動経営の会社まで持っていきます。', primaryCta: '無料個別相談を予約する', secondaryCta: 'AI駆動経営伴走支援の詳細', primaryHref: 'https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform', secondaryHref: '/support/' }
+    B: { category: 'C', catLabel: 'C. 一緒に実行する', name: '★ AI経営伴走支援（主力）', stageTag: 'Lv1-Lv4 共通 / 現在地に応じた進め方', price: '月 10〜30', priceUnit: '万円 / 半年で自走', desc: '社外CTOとして戦略→実装→運用→自走まで一気通貫で伴走します。Lv1なら導入設計・初期学習、Lv2なら業務棚卸し・全社展開、Lv3なら基幹系再選定・組織役割設計、Lv4なら自律運用と内製化──現在地に応じた進め方で、最終的にAI経営の会社まで持っていきます。', primaryCta: '無料個別相談を予約する', secondaryCta: 'AI経営伴走支援の詳細', primaryHref: 'https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform', secondaryHref: '/support/' }
   };
 
   const STAGES = [
     { num: '❶', label: 'STAGE 1', name: '土台を組む', zone: 'dx', zoneLabel: 'DX領域' },
     { num: '❷', label: 'STAGE 2', name: '活用を広げる', zone: 'dx', zoneLabel: 'DX領域' },
     { num: '❸', label: 'STAGE 3', name: '戦略を描く', zone: 'ai', zoneLabel: 'AI領域' },
-    { num: '❹', label: 'STAGE 4', name: 'AI駆動経営へ', zone: 'ai', zoneLabel: 'AI領域' }
+    { num: '❹', label: 'STAGE 4', name: 'AI経営へ', zone: 'ai', zoneLabel: 'AI領域' }
   ];
 
   const answers = {};

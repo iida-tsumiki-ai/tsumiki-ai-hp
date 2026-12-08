@@ -61,30 +61,30 @@ interface VariantContent {
 
 const variantContent: Record<ThumbnailVariant, VariantContent> = {
   roadmap: {
-    title: "AI駆動経営<br>ロードマップ講座",
-    subtitle: "4ステージで読み解く、AI駆動経営の全体像",
+    title: "AI経営<br>ロードマップ講座",
+    subtitle: "4ステージで読み解く、AI経営の全体像",
   },
   "roadmap-v2": {
-    title: '<span class="hl">AI駆動経営</span>で<br>先に着く',
+    title: '<span class="hl">AI経営</span>で<br>先に着く',
     subtitle: "中小企業のための4ステージ・ロードマップ",
     variantStyle: "punch",
     punchPre: 'DXで遅れた会社<span class="punch-emph">こそ、</span>',
   },
   lv1: {
-    title: "AI駆動経営<br>Lv1講座",
+    title: "AI経営<br>Lv1講座",
     subtitle: "① 土台を組む — システムはあるのに、繋がっていない会社へ",
   },
   lv2: {
-    title: "AI駆動経営<br>Lv2講座",
+    title: "AI経営<br>Lv2講座",
     subtitle: "② 活用を広げる — 「会話するだけのAI」から「仕事を動かすAI」へ",
   },
   lv3: {
-    title: "AI駆動経営<br>Lv3講座",
+    title: "AI経営<br>Lv3講座",
     subtitle: "③ 戦略を描く — 個別効率化の先にある、経営そのものの転換",
   },
   lv4: {
-    title: "AI駆動経営<br>Lv4講座",
-    subtitle: "④ AI駆動経営へ — AI内製で、進化し続ける会社",
+    title: "AI経営<br>Lv4講座",
+    subtitle: "④ AI経営へ — AI内製で、進化し続ける会社",
   },
   "gws-invoice": {
     title: "請求書PDFは、<br>もう開かなくていい。",
@@ -139,7 +139,7 @@ const variantDefaults: Record<ThumbnailVariant, VariantDefaults> = {
   },
   lv4: {
     levelLabel: "Lv4",
-    stripMeta: "④ AI駆動経営へ（AI領域）",
+    stripMeta: "④ AI経営へ（AI領域）",
     blocks: ["lit", "lit", "lit", "lit"],
   },
   "gws-invoice": {

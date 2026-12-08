@@ -151,7 +151,7 @@ export const slides: Slide[] = [
     slug: "14-cta-next-step",
     layout: "cta",
     headline: "Lv2 を抜けたら、<br>次は Lv3（戦略を描く）へ。",
-    subline: "1段ずつ、着実に。AI駆動経営へ。",
+    subline: "1段ずつ、着実に。AI経営へ。",
     ctas: [
       { level: 1, label: "無料DX診断", sub: "10問・3分" },
       { level: 2, label: "Lv3講座を読む", sub: "戦略を描く" },

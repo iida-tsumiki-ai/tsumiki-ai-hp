@@ -2,7 +2,7 @@
 /**
  * /courses/ — 講座シリーズ ハブページ（E1）
  * 設計書: 11 §4（2026-04-27 ブランド言語同期版）
- * 役割: 5講座の束ねハブ。AI駆動経営診断 → ロードマップ講座 → 該当Lv講座 への案内。
+ * 役割: 5講座の束ねハブ。AI経営診断 → ロードマップ講座 → 該当Lv講座 への案内。
  */
 import Layout from "../../layouts/Layout.astro";
 
@@ -38,8 +38,8 @@ const courses = [
     id: "lv3",
     label: "Lv3講座",
     price: "メンバーシップ",
-    priceNote: "共通版・AI駆動経営伴走支援への副読本",
-    description: "基幹系再選定・組織役割設計の視点整理。AI駆動経営伴走支援（戦略再設計フェーズ）の副読本として設計しています。",
+    priceNote: "共通版・AI経営伴走支援への副読本",
+    description: "基幹系再選定・組織役割設計の視点整理。AI経営伴走支援（戦略再設計フェーズ）の副読本として設計しています。",
     href: "/courses/lv3/",
     stage: "Lv3 ❸ 戦略を描く",
   },
@@ -48,15 +48,15 @@ const courses = [
     label: "Lv4講座",
     price: "メンバーシップ",
     priceNote: "共通版・事例集",
-    description: "AI駆動経営の会社の姿。AI駆動経営伴走支援から自走したOBインタビュー集。事例集として機能します。",
+    description: "AI経営の会社の姿。AI経営伴走支援から自走したOBインタビュー集。事例集として機能します。",
     href: "/courses/lv4/",
-    stage: "Lv4 ❹ AI駆動経営へ",
+    stage: "Lv4 ❹ AI経営へ",
   },
 ];
 
 const readingOrder = [
   { no: 1, title: "ロードマップ講座（無料）で全体像を掴む", desc: "読了30分で4段階モデルと自社の位置を把握。メンバーシップ加入なしで読めます" },
-  { no: 2, title: "AI駆動経営診断（10問・3分）で自社のLvを特定する", desc: "迷ったらまずここから。AI駆動経営まで残り何段かが見える" },
+  { no: 2, title: "AI経営診断（10問・3分）で自社のLvを特定する", desc: "迷ったらまずここから。AI経営まで残り何段かが見える" },
   { no: 3, title: "経営者メンバーシップ（月¥3,000）に加入する", desc: "Lv1〜Lv4 の全講座が読み放題に。月例ライブ・限定記事・経営者掲示板も含む" },
   { no: 4, title: "現在地のLv講座から読み始め、次Lvに進む", desc: "卒業条件＝次Lv到達チェックリスト。1段ずつ着実に積み上げます" },
 ];
@@ -68,7 +68,7 @@ const faq = [
   },
   {
     q: "どこから始めるのがおすすめですか？",
-    a: "<strong>ロードマップ講座（無料）</strong>と <strong>AI駆動経営診断（10問・3分）</strong> から始めてください。両方無料で、自社の現在地と次の一手が見えます。その後、メンバーシップ（月¥3,000）に加入し、現在地のLv講座から読み始めるのが王道です。",
+    a: "<strong>ロードマップ講座（無料）</strong>と <strong>AI経営診断（10問・3分）</strong> から始めてください。両方無料で、自社の現在地と次の一手が見えます。その後、メンバーシップ（月¥3,000）に加入し、現在地のLv講座から読み始めるのが王道です。",
   },
   {
     q: "1講座だけ買い切りで読みたいのですが？",
@@ -91,7 +91,7 @@ const faq = [
 
 <Layout
   title="講座シリーズ — ツミキAI"
-  description="経営者が、地図を持つ。Lv1からAI駆動経営へ。ロードマップ講座（無料）＋ 経営者メンバーシップ（月¥3,000）で Lv1〜Lv4 の全講座が読み放題。"
+  description="経営者が、地図を持つ。Lv1からAI経営へ。ロードマップ講座（無料）＋ 経営者メンバーシップ（月¥3,000）で Lv1〜Lv4 の全講座が読み放題。"
 >
   <!-- ========== §HERO ========== -->
   <section class="course-section course-section--warm">
@@ -99,7 +99,7 @@ const faq = [
       <p class="kicker">A. 経営者が先に学ぶ — 講座シリーズ</p>
       <h1 class="hero-title">
         経営者が、地図を持つ。<br />
-        <span class="hero-accent">Lv1から、AI駆動経営へ。</span>
+        <span class="hero-accent">Lv1から、AI経営へ。</span>
       </h1>
       <p class="hero-lead">
         中小企業経営者が <strong>"先に"</strong> 学ぶ講座シリーズ。
@@ -134,13 +134,13 @@ const faq = [
         </li>
         <li class="stair stair--lv4">
           <div class="stair-tag">Lv4</div>
-          <div class="stair-name">AI駆動経営</div>
+          <div class="stair-name">AI経営</div>
           <div class="stair-sub">メンバーシップ</div>
         </li>
       </ol>
 
       <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" href="/diagnose/">AI駆動経営診断で自分のLvを特定する（無料・10問）</a>
+        <a class="btn btn-primary btn-lg" href="/diagnose/">AI経営診断で自分のLvを特定する（無料・10問）</a>
         <a class="btn btn-secondary btn-lg" href="/courses/roadmap/">ロードマップ講座を読む（無料）</a>
       </div>
     </div>
@@ -157,7 +157,7 @@ const faq = [
         <li class="diff-card">
           <div class="diff-num">01</div>
           <h3 class="diff-title">診断で現在地がわかる</h3>
-          <p class="diff-body">無料 AI駆動経営診断と連動。自社のLvを特定してから、該当する講座を選べます。</p>
+          <p class="diff-body">無料 AI経営診断と連動。自社のLvを特定してから、該当する講座を選べます。</p>
         </li>
         <li class="diff-card">
           <div class="diff-num">02</div>
@@ -254,10 +254,10 @@ const faq = [
     <div class="course-container final-cta">
       <h2 class="final-title">最後に、次の一歩を選んでください。</h2>
       <p class="final-lead">
-        迷ったら、まず無料の AI駆動経営診断 か ロードマップ講座 から。30分の個別相談（無料）も用意しています。
+        迷ったら、まず無料の AI経営診断 か ロードマップ講座 から。30分の個別相談（無料）も用意しています。
       </p>
       <div class="final-ctas">
-        <a class="btn btn-primary btn-lg" href="/diagnose/">AI駆動経営診断（無料・10問・3分）</a>
+        <a class="btn btn-primary btn-lg" href="/diagnose/">AI経営診断（無料・10問・3分）</a>
         <a class="btn btn-secondary btn-lg" href="/courses/roadmap/">ロードマップ講座を読む</a>
         <a class="btn btn-ghost btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">無料個別相談</a>
       </div>

@@ -117,7 +117,7 @@ export const slides: Slide[] = [
     slug: "00-title-cover",
     layout: "section-cover",
     title: "ロードマップ講座",
-    lead: "中小企業のための、4ステージで読み解くAI駆動経営の全体像",
+    lead: "中小企業のための、4ステージで読み解くAI経営の全体像",
     position: 0,
   },
 
@@ -144,13 +144,13 @@ export const slides: Slide[] = [
   {
     slug: "03-stages-overview",
     layout: "compare-4",
-    title: "AI駆動経営の4ステージ",
+    title: "AI経営の4ステージ",
     subtitle: "DX領域 → AI領域へ続く、一直線の連続体",
     rows: [
       { lv: 1, label: "❶ 土台を組む", message: "システムはあるのに、繋がっていない会社" },
       { lv: 2, label: "❷ 活用を広げる", message: "「会話するだけのAI」から「仕事を動かすAI」へ" },
       { lv: 3, label: "❸ 戦略を描く", message: "個別効率化の先にある、経営そのものの転換" },
-      { lv: 4, label: "❹ AI駆動経営", message: "AI内製で、進化し続ける会社" },
+      { lv: 4, label: "❹ AI経営", message: "AI内製で、進化し続ける会社" },
     ],
   },
 
@@ -201,7 +201,7 @@ export const slides: Slide[] = [
     slug: "07-lv4-card",
     layout: "lv-card",
     lv: 4,
-    lvTitle: "AI駆動経営へ",
+    lvTitle: "AI経営へ",
     catchPhrase: "AI内製で、進化し続ける会社",
     actions: [
       "新業務もAIから設計できる",
@@ -214,8 +214,8 @@ export const slides: Slide[] = [
   {
     slug: "08-quote-dx-bridge",
     layout: "quote",
-    preLine: "DX→AI駆動経営の連続体",
-    quote: "DXは入口、<br>AI駆動経営は出口。",
+    preLine: "DX→AI経営の連続体",
+    quote: "DXは入口、<br>AI経営は出口。",
     attribution: "❶❷ = DX領域 ／ ❸❹ = AI領域",
   },
 
@@ -229,7 +229,7 @@ export const slides: Slide[] = [
       { lv: 1, label: "❶ 土台を組む", message: "バックオフィス工数 10–20% 削減" },
       { lv: 2, label: "❷ 活用を広げる", message: "部門単位で 20–40% 削減" },
       { lv: 3, label: "❸ 戦略を描く", message: "経営判断の質とスピードが変わる" },
-      { lv: 4, label: "❹ AI駆動経営", message: "売上成長と人件費が比例しなくなる" },
+      { lv: 4, label: "❹ AI経営", message: "売上成長と人件費が比例しなくなる" },
     ],
   },
 
@@ -238,7 +238,7 @@ export const slides: Slide[] = [
     slug: "10-quote-leapfrog",
     layout: "quote",
     preLine: "中小企業を勇気づける逆説",
-    quote: "DXで遅れた会社<span class=\"hl\">こそ、</span><br>AI駆動経営で先に着く。",
+    quote: "DXで遅れた会社<span class=\"hl\">こそ、</span><br>AI経営で先に着く。",
     attribution: "— レガシーSaaS資産がない、という強み",
   },
 
@@ -309,7 +309,7 @@ export const slides: Slide[] = [
   {
     slug: "16-cta-next-step",
     layout: "cta",
-    headline: "1段ずつ、着実に。<br>AI駆動経営へ。",
+    headline: "1段ずつ、着実に。<br>AI経営へ。",
     subline: "まずは無料DX診断から。10問・3分で現在地が分かります。",
     ctas: [
       { level: 1, label: "無料DX診断", sub: "10問・3分" },

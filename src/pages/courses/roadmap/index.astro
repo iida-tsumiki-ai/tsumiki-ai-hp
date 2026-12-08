@@ -6,7 +6,7 @@ import { noteUrls } from "../../../data/noteUrls";
 const audience = [
   { text: "「うちはAI／DXで何ができるんだろう」と全体像を掴めずにいる経営者" },
   { text: "どこから始めればいいかわからず、最初の一歩を踏み出せない方" },
-  { text: "AI駆動経営診断を受けて、まず現在地と4段階の地図を持ちたい方" },
+  { text: "AI経営診断を受けて、まず現在地と4段階の地図を持ちたい方" },
   { text: "ツミキAIの講座シリーズを買う前に、無料で性格を確かめたい方" },
 ];
 
@@ -16,8 +16,8 @@ const chapterParts = [
     partTitle: "導入と全体マップ",
     partDuration: "10分",
     chapters: [
-      { no: "導入", title: "速さで戦わない宣言", duration: "0-3分", body: "「DXで遅れた会社こそ、AI駆動経営で先に着く」逆説的ポジションと、ツミキAIのスタンスを共有。" },
-      { no: 1, title: "4ステージの地図", duration: "3-10分", body: "❶土台を組む／❷活用を広げる／❸戦略を描く／❹AI駆動経営へ の全体像。DX領域❶❷とAI領域❸❹の境界。" },
+      { no: "導入", title: "速さで戦わない宣言", duration: "0-3分", body: "「DXで遅れた会社こそ、AI経営で先に着く」逆説的ポジションと、ツミキAIのスタンスを共有。" },
+      { no: 1, title: "4ステージの地図", duration: "3-10分", body: "❶土台を組む／❷活用を広げる／❸戦略を描く／❹AI経営へ の全体像。DX領域❶❷とAI領域❸❹の境界。" },
     ],
   },
   {
@@ -26,7 +26,7 @@ const chapterParts = [
     partDuration: "14分",
     chapters: [
       { no: 2, title: "経営インパクトの差＋半年で自走できる時間軸", duration: "10-17分", body: "Lv別の経営インパクト／自走モデルとは何か／半年で到達する時間軸の組み立て方。" },
-      { no: 3, title: "自社のLvを特定する：ミニ診断（5問）", duration: "17-24分", body: "5問のミニ診断で仮のLv判定。精緻化したい方は HPの無料 AI駆動経営診断（10問）へ。" },
+      { no: 3, title: "自社のLvを特定する：ミニ診断（5問）", duration: "17-24分", body: "5問のミニ診断で仮のLv判定。精緻化したい方は HPの無料 AI経営診断（10問）へ。" },
     ],
   },
   {
@@ -47,7 +47,7 @@ const cantDo = [
   },
   {
     title: "業種別の深掘りはしません",
-    body: "建築／製造／卸売など業種別の事例は、各Lv講座および AI駆動経営伴走支援 のヒアリングで扱います。",
+    body: "建築／製造／卸売など業種別の事例は、各Lv講座および AI経営伴走支援 のヒアリングで扱います。",
   },
   {
     title: "個別相談の代替にはなりません",
@@ -93,7 +93,7 @@ const faq = [
     cantDo={cantDo}
     faq={faq}
     ctaPrimary={{ label: "ロードマップ講座を読む（note 無料）", href: noteUrls.roadmap }}
-    ctaSecondary={{ label: "AI駆動経営診断で自分のLvを特定する（無料）", href: "/diagnose/" }}
+    ctaSecondary={{ label: "AI経営診断で自分のLvを特定する（無料）", href: "/diagnose/" }}
     ctaTertiary={{ label: "無料個別相談", href: "https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" }}
     variant="normal"
     currentLevel="roadmap"

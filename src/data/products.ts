@@ -7,21 +7,21 @@
  * 構造: 3カテゴリ（A.経営者が先に学ぶ / B.組織に入れる / C.一緒に実行する）× 4ステージ
  *   - A: 経営者本人が使う（講座形態 + 集合学習形態）= 6商品
  *   - B: 担当者チームが使う（研修形態）= 2商品（❶❷のみ / ❸❹は空）
- *   - C: 経営者+現場が使う（伴走形態）= 1商品（AI駆動経営伴走支援 / Lv1-Lv4 を1サービスでカバー）
- *   - 共通入口: ロードマップ講座（無料）／AI駆動経営診断（無料）
- *   - 主力2マス（★）= Lv1講座（A）/ AI駆動経営伴走支援（C）
+ *   - C: 経営者+現場が使う（伴走形態）= 1商品（AI経営伴走支援 / Lv1-Lv4 を1サービスでカバー）
+ *   - 共通入口: ロードマップ講座（無料）／AI経営診断（無料）
+ *   - 主力2マス（★）= Lv1講座（A）/ AI経営伴走支援（C）
  *
  * C統合の経緯（2026-04-28）:
  *   旧4商品（❶初期導入伴走 / ❷広げる伴走 / ❸描く伴走 / B伴走）は
  *   「社外CTOとして伴走」という役務が同一で、Lv/フェーズに応じて進め方が変わるだけだった。
- *   そのため案αとして1商品「AI駆動経営伴走支援」に統合し、フェーズ別進め方は
+ *   そのため案αとして1商品「AI経営伴走支援」に統合し、フェーズ別進め方は
  *   サービス内ドキュメントで説明する方針に変更。
  *
  * 経営者合同セミナー外出し（2026-05-03）:
  *   経営者合同セミナーは商品ラインナップから外出し（スポット企画扱い）。
  *   今後の企画化検討余地として情報は戦略ドキュメント側に保持。
- *   主力は「Lv1講座」「AI駆動経営伴走支援」の2マスに整理。
- *   Lv3講座は「合同セミナー副読本」から「AI駆動経営伴走支援（戦略再設計フェーズ）への副読本」に再定義。
+ *   主力は「Lv1講座」「AI経営伴走支援」の2マスに整理。
+ *   Lv3講座は「合同セミナー副読本」から「AI経営伴走支援（戦略再設計フェーズ）への副読本」に再定義。
  *
  * OBコミュニティ ラインナップから削除（2026-05-03）:
  *   OBコミュニティは商品ラインナップとしては販売予定がないため削除。
@@ -36,7 +36,7 @@ export const stageLabels: Record<Stage, { short: string; full: string; num: stri
   1: { short: "Lv.1 土台", full: "Lv.1 土台を組む", num: "01" },
   2: { short: "Lv.2 広げる", full: "Lv.2 活用を広げる", num: "02" },
   3: { short: "Lv.3 描く", full: "Lv.3 戦略を描く", num: "03" },
-  4: { short: "Lv.4 駆動経営", full: "Lv.4 AI駆動経営へ", num: "04" },
+  4: { short: "Lv.4 AI経営", full: "Lv.4 AI経営へ", num: "04" },
 };
 
 export const categoryLabels: Record<
@@ -88,7 +88,7 @@ export const categoryLabels: Record<
     forms: "伴走（プロジェクト）",
     priceRange: "月¥10〜30万",
     hubHref: "/support/",
-    hubLabel: "AI駆動経営伴走支援を見る",
+    hubLabel: "AI経営伴走支援を見る",
   },
 };
 
@@ -150,7 +150,7 @@ export const productCells: ProductCell[] = [
     description: "基幹系ツール再選定・組織役割設計の視点整理",
     href: "/courses/lv3/",
   },
-  /* ❹ AI駆動経営（講座） */
+  /* ❹ AI経営（講座） */
   {
     stage: 4,
     category: "learn",
@@ -158,7 +158,7 @@ export const productCells: ProductCell[] = [
     name: "Lv4講座",
     price: "メンバーシップ",
     priceNote: "月¥3,000で全Lv読み放題 / 共通版・伴走支援事例集",
-    description: "AI駆動経営伴走支援から自走したOBインタビュー集。副読本として機能",
+    description: "AI経営伴走支援から自走したOBインタビュー集。副読本として機能",
     href: "/courses/lv4/",
   },
   /* ===== B. 組織に入れる（担当者チーム / ❶❷のみ）===== */
@@ -198,13 +198,13 @@ export const productCells: ProductCell[] = [
 
   /* ===== C. 一緒に実行する（経営者+現場）===== */
 
-  /* AI駆動経営伴走支援（Lv1-Lv4 を1サービスでカバー / 主力3マス） */
+  /* AI経営伴走支援（Lv1-Lv4 を1サービスでカバー / 主力3マス） */
   {
     stage: 1,
     stageEnd: 4,
     category: "execute",
     form: "support",
-    name: "AI駆動経営伴走支援",
+    name: "AI経営伴走支援",
     price: "月 ¥10〜30万",
     priceNote: "半年で自走 / Lv1-Lv4 共通",
     description:
@@ -220,6 +220,6 @@ export const roadmapCourse = {
   price: "無料",
   priceNote: "全Lv共通 / カテゴリA入口",
   description:
-    "AI駆動経営診断→各Lv講座への地図。4ステージで自社の次の一手を見つける（note無料記事）",
+    "AI経営診断→各Lv講座への地図。4ステージで自社の次の一手を見つける（note無料記事）",
   href: "/courses/roadmap/",
 };

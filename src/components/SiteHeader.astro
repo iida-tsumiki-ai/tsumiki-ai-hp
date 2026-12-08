@@ -5,9 +5,11 @@
  *
  * 仕様:
  *   - 高さ 72px / 背景 #FFFFFF → スクロール後 rgba(255,255,255,0.85) + blur
- *   - ロゴ左 / テキストナビ 5本 / accent CTA 1つ（AI経営診断）
+ *   - ロゴ左 / テキストナビ / CTA 1つ（無料個別相談。2026-12 に入口を相談ひとつに寄せた）
  *   - モバイル: ハンバーガー → warm 背景の全画面オーバーレイ
  */
+
+import { CONSULT_URL } from "../data/site";
 
 type NavLink = { href: string; label: string };
 
@@ -25,10 +27,8 @@ const navLinks: NavLink[] = [
   { href: "/about/", label: "会社情報" },
 ];
 
-const ctaPrimaryHref = "/diagnose/";
-const ctaPrimaryLabel = "AI経営診断（無料）";
-const ctaSecondaryHref = "https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform";
-const ctaSecondaryLabel = "無料個別相談";
+const ctaPrimaryHref = CONSULT_URL;
+const ctaPrimaryLabel = "無料個別相談（45分）";
 ---
 
 <header class="site-header" data-header>
@@ -50,8 +50,7 @@ const ctaSecondaryLabel = "無料個別相談";
     </nav>
 
     <div class="header-cta-group">
-      <a class="header-cta header-cta--secondary" href={ctaSecondaryHref} target="_blank" rel="noopener noreferrer">{ctaSecondaryLabel}</a>
-      <a class="header-cta header-cta--primary" href={ctaPrimaryHref}>{ctaPrimaryLabel}</a>
+      <a class="header-cta header-cta--primary" href={ctaPrimaryHref} target="_blank" rel="noopener noreferrer">{ctaPrimaryLabel}</a>
     </div>
 
     <button
@@ -95,11 +94,8 @@ const ctaSecondaryLabel = "無料個別相談";
       </nav>
 
       <div class="mobile-cta-group">
-        <a class="mobile-cta mobile-cta--primary" href={ctaPrimaryHref} data-nav-link>
+        <a class="mobile-cta mobile-cta--primary" href={ctaPrimaryHref} target="_blank" rel="noopener noreferrer" data-nav-link>
           {ctaPrimaryLabel} →
-        </a>
-        <a class="mobile-cta mobile-cta--secondary" href={ctaSecondaryHref} target="_blank" rel="noopener noreferrer" data-nav-link>
-          {ctaSecondaryLabel} →
         </a>
       </div>
     </div>

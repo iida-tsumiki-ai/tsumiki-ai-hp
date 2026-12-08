@@ -4,8 +4,9 @@ import Section from "../components/Section.astro";
 import Container from "../components/Container.astro";
 import Hero from "../components/Hero.astro";
 import DifferentiationPoints from "../components/DifferentiationPoints.astro";
-import ApproachCategories from "../components/ApproachCategories.astro";
-import ProductMatrix from "../components/ProductMatrix.astro";
+import ConsultationEntry from "../components/ConsultationEntry.astro";
+import RoadMenu from "../components/RoadMenu.astro";
+import SelfLearning from "../components/SelfLearning.astro";
 import RepMessage from "../components/RepMessage.astro";
 import FAQ from "../components/FAQ.astro";
 import NoteFeed from "../components/NoteFeed.astro";
@@ -14,31 +15,31 @@ import FinalCTA from "../components/FinalCTA.astro";
 
 <Layout>
   <main>
-    <!-- §1. HERO（本実装 / 積み木ビジュアル + ダブルCTA） -->
+    <!-- §1. 看板（メインコピー + 無料個別相談 + Lv.1〜4 の階段図） -->
     <Section size="l" background="default" id="hero">
       <Container>
         <Hero />
       </Container>
     </Section>
 
-    <!-- §2. 差別化3点セット -->
+    <!-- §2. 3つの原則 -->
     <Section size="l" background="warm" id="differentiation">
       <Container>
         <DifferentiationPoints />
       </Container>
     </Section>
 
-    <!-- §3. Approach — 3カテゴリの「関わり方」 -->
-    <Section size="l" background="default" id="approach">
+    <!-- §3. 入口：無料個別相談（45分）。AI経営診断は事前シートとしてこの中に置く -->
+    <Section size="l" background="default" id="consult">
       <Container>
-        <ApproachCategories />
+        <ConsultationEntry />
       </Container>
     </Section>
 
-    <!-- §4. Portfolio — 4ステージ × 商品マトリックス -->
-    <Section size="l" background="subtle" id="product-matrix">
+    <!-- §4. AI経営への道のり ①→②→③（Lv とはひもづけない） -->
+    <Section size="l" background="subtle" id="road">
       <Container>
-        <ProductMatrix />
+        <RoadMenu />
       </Container>
     </Section>
 
@@ -49,22 +50,29 @@ import FinalCTA from "../components/FinalCTA.astro";
       </Container>
     </Section>
 
-    <!-- §6. よくある7つの質問（FAQ 中核） -->
+    <!-- §6. よくある質問 -->
     <Section size="l" background="default" id="faq">
       <Container>
         <FAQ />
       </Container>
     </Section>
 
-    <!-- §7. note最新記事ブロック -->
-    <Section size="l" background="subtle" id="note-feed">
+    <!-- §7. 自分で学びたい方へ（note メンバーシップ・無料ロードマップ講座） -->
+    <Section size="l" background="subtle" id="self-learning">
+      <Container>
+        <SelfLearning />
+      </Container>
+    </Section>
+
+    <!-- §8. note 最新記事 -->
+    <Section size="l" background="default" id="note-feed">
       <Container>
         <NoteFeed />
       </Container>
     </Section>
 
-    <!-- §8. 最終CTA（段階化） -->
-    <Section size="l" background="default" id="final-cta">
+    <!-- §9. 最終CTA（無料個別相談ひとつ） -->
+    <Section size="l" background="warm" id="final-cta">
       <Container>
         <FinalCTA />
       </Container>

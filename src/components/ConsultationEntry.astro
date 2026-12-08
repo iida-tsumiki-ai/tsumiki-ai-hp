@@ -1,0 +1,172 @@
+---
+/**
+ * ConsultationEntry — ホーム「入口：無料個別相談（45分）」（2026-12 新設）
+ *
+ * 方針:
+ *   - 入口は無料個別相談ひとつに寄せる
+ *   - AI経営診断は独立した入口ボタンにせず、相談前の「事前シート」として相談の中に置く
+ *   - 無料ロードマップ講座はここに置かない（「自分で学びたい方へ」で note へ案内）
+ */
+import { CONSULT_URL } from "../data/site";
+
+type Step = { num: string; title: string; body: string; link?: { href: string; label: string } };
+
+const steps: Step[] = [
+  {
+    num: "01",
+    title: "事前シート",
+    body: "相談の前に、10問・3分の「AI経営診断」を事前シートとしてご用意しています。当日はその結果を見ながら話を進めます。",
+    link: { href: "/diagnose/", label: "事前シート（AI経営診断）を見る" },
+  },
+  {
+    num: "02",
+    title: "45分の相談",
+    body: "いまどの段にいるのか、AI経営まであと何段あるのかを一緒に確かめます。困りごとの言語化から始めて大丈夫です。",
+  },
+  {
+    num: "03",
+    title: "次の一手を持ち帰る",
+    body: "次の段に進むために、何から手をつけるかを整理してお渡しします。必要であれば、下の ①〜③ のどこから始めるのが合うかもお伝えします。",
+  },
+];
+---
+
+<div class="consult-block">
+  <header class="consult-head">
+    <p class="kicker">入口はひとつ</p>
+    <h2 class="consult-title">まずは、無料個別相談（45分）から。</h2>
+    <p class="consult-lead">
+      <strong>「今どこにいて、AI経営まであと何段か」</strong>を、一緒に確かめる場です。<br />
+      営業トークはしません。相談後にしつこい営業連絡もしません。
+    </p>
+  </header>
+
+  <ol class="consult-steps">
+    {
+      steps.map((s) => (
+        <li class="consult-step">
+          <span class="consult-step-num">{s.num}</span>
+          <h3 class="consult-step-title">{s.title}</h3>
+          <p class="consult-step-body">{s.body}</p>
+          {s.link && (
+            <a class="consult-step-link" href={s.link.href}>
+              {s.link.label} →
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="consult-cta">
+    <a class="btn btn-primary" href={CONSULT_URL} target="_blank" rel="noopener noreferrer">
+      無料個別相談（45分）を申し込む
+    </a>
+  </div>
+</div>
+
+<style>
+  .consult-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .consult-head {
+    max-width: 720px;
+  }
+  .kicker {
+    font-family: var(--font-en);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 var(--space-3) 0;
+  }
+  .consult-title {
+    font-family: var(--font-jp-serif);
+    font-size: var(--text-h1);
+    line-height: var(--leading-h1);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-text);
+    margin: 0 0 var(--space-4) 0;
+  }
+  .consult-lead {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--color-text-body);
+    margin: 0;
+  }
+  .consult-lead strong {
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+  }
+
+  .consult-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .consult-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .consult-step-num {
+    font-family: var(--font-en);
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-bold);
+    color: var(--color-primary);
+    letter-spacing: 0.1em;
+  }
+  .consult-step-title {
+    font-family: var(--font-jp-serif);
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    margin: 0;
+  }
+  .consult-step-body {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text-body);
+    margin: 0;
+  }
+  .consult-step-link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .consult-step-link:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .consult-cta {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (max-width: 899px) {
+    .consult-title {
+      font-size: var(--text-h2);
+    }
+    .consult-steps {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

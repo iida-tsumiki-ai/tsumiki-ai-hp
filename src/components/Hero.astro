@@ -1,28 +1,29 @@
 ---
 /**
- * Hero — ホーム §1「HERO」本実装
- * 設計書: 11_HPリニューアル_設計書.md §1 §1 / DESIGN.md §1 積み木モチーフ
+ * Hero — ホーム §1「看板」
  *
- * 要素:
- *   - 大見出し（ブランドストーリーの一行）
- *   - サブ（"中小企業のAI経営化を伴走"）
- *   - ダブルCTA（AI経営診断 / 無料個別相談）
- *   - 右側に積み木ビジュアル（4ブロックを段々に積む / SVG＋CSS animation）
+ * 要素（2026-12 再編）:
+ *   - メインコピー「AI経営を目指すなら、ツミキAI。」（名刺と同じ。変えない）
+ *   - サブコピー（仮。src/data/site.ts の HERO_SUB_COPY で差し替え）
+ *   - CTA は無料個別相談（45分）ひとつ
+ *   - 右側の積み木 = サイトで唯一の「Lv.1〜4 の階段図」。メニューとは結びつけない
  *
  * デザイン方針（DESIGN.md §1 / §10.5）:
  *   - 青紫グラデは禁止
  *   - オレンジ大面積禁止（積み木は accent-soft 優位）
  *   - 見出しは明朝（Shippori Mincho）
  */
+import { CONSULT_URL, HERO_MAIN_COPY, HERO_SUB_COPY } from "../data/site";
 ---
 
 <div class="hero-block">
   <div class="hero-content">
     <p class="kicker">中小企業のための AI内製化伴走ブランド</p>
     <h1 class="hero-title">
-      <span class="hero-title-step">1段ずつ、着実に。</span>
-      <span class="hero-title-goal">AI経営へ。</span>
+      <span class="hero-title-step">{HERO_MAIN_COPY[0].split(/(?<=を)/).map((t) => <span class="nobr">{t}</span>)}</span>
+      <span class="hero-title-goal">{HERO_MAIN_COPY[1]}</span>
     </h1>
+    <p class="hero-sub">{HERO_SUB_COPY}</p>
     <p class="hero-lead">
       AI経営とは、<strong>AI を、自分たちで事業モデルやあらゆる業務の中心に組み込める経営スタイル</strong>のことです。<br />
       ツミキAIは、中小企業経営者と一緒に
@@ -30,35 +31,33 @@
     </p>
 
     <div class="hero-cta-row">
-      <a class="hero-cta hero-cta--primary" href="/diagnose/">
-        <span class="hero-cta-label">AI経営診断を受ける（無料）</span>
-      </a>
-      <a class="hero-cta hero-cta--secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">
-        <span class="hero-cta-label">無料個別相談で話す</span>
+      <a class="hero-cta hero-cta--primary" href={CONSULT_URL} target="_blank" rel="noopener noreferrer">
+        <span class="hero-cta-label">無料個別相談（45分）で話す</span>
       </a>
     </div>
     <p class="hero-cta-tertiary">
-      <a href="#product-matrix">サービス全体を先に見る →</a>
+      <a href="#road">AI経営への道のりを先に見る →</a>
     </p>
   </div>
 
-  <div class="hero-visual" aria-hidden="true">
+  <div class="hero-visual" role="img" aria-label="AI経営までの4段の階段：Lv.1 土台を組む、Lv.2 活用を広げる、Lv.3 戦略を描く、Lv.4 AI経営">
     <span class="hero-bg-block hero-bg-block--a"></span>
     <span class="hero-bg-block hero-bg-block--b"></span>
     <div class="hero-spotlight"></div>
 
     <div class="stack">
+      <p class="stack-caption">AI経営まで、あと何段？</p>
       <div class="block block--4">
-        <span class="block-num">04</span><span class="block-name">AI経営</span>
+        <span class="block-num">Lv.4</span><span class="block-name">AI経営</span>
       </div>
       <div class="block block--3">
-        <span class="block-num">03</span><span class="block-name">戦略を描く</span>
+        <span class="block-num">Lv.3</span><span class="block-name">戦略を描く</span>
       </div>
       <div class="block block--2">
-        <span class="block-num">02</span><span class="block-name">活用を広げる</span>
+        <span class="block-num">Lv.2</span><span class="block-name">活用を広げる</span>
       </div>
       <div class="block block--1">
-        <span class="block-num">01</span><span class="block-name">土台を組む</span>
+        <span class="block-num">Lv.1</span><span class="block-name">土台を組む</span>
       </div>
       <div class="stack-base"></div>
     </div>
@@ -123,7 +122,8 @@
   }
   .hero-title {
     font-family: var(--font-jp-serif);
-    font-size: var(--text-display);
+    /* 1行目「AI経営を目指すなら、」（10字）が2カラム時でも1行に収まる大きさ */
+    font-size: min(var(--text-display), 4.2vw);
     line-height: var(--leading-display);
     font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-heading);
@@ -136,15 +136,23 @@
   .hero-title-step {
     display: block;
     color: var(--color-text);
-    /* "1" を accent でハイライト */
   }
-  .hero-title-step::first-letter {
-    color: var(--color-accent);
-    font-family: var(--font-en);
+  /* 「AI経営を／目指すなら、」の区切りでだけ折り返す */
+  .nobr {
+    display: inline-block;
+    white-space: nowrap;
   }
   .hero-title-goal {
     display: block;
     color: var(--color-primary);
+  }
+  .hero-sub {
+    font-family: var(--font-jp-serif);
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    margin: 0;
   }
   .hero-lead {
     font-size: var(--text-body-lg);
@@ -283,6 +291,14 @@
     animation: stack-reveal var(--duration-reveal) var(--ease-out-quint) both;
   }
 
+  .stack-caption {
+    font-family: var(--font-jp-serif);
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-2);
+  }
+
   /* 床面 — 積み木が「置かれている」感 */
   .stack-base {
     align-self: stretch;
@@ -416,6 +432,9 @@
    * Responsive
    * ======================================== */
   @media (max-width: 1023px) {
+    .hero-title {
+      font-size: min(var(--text-display), 7.6vw);
+    }
     .hero-block {
       grid-template-columns: 1fr;
       gap: var(--space-8);
@@ -431,9 +450,6 @@
   }
 
   @media (max-width: 640px) {
-    .hero-title {
-      font-size: var(--text-h1);
-    }
     .hero-bg-block--a {
       width: 70px;
       height: 70px;

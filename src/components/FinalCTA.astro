@@ -1,35 +1,26 @@
 ---
 /**
- * FinalCTA — ホーム §8「最終CTA（段階化）」
- * 設計書: 11_HPリニューアル_設計書.md §1 §8 / 誠実さ③「CTAを段階化」
+ * FinalCTA — ホーム §9「最終CTA」
  *
- * 設計方針:
- *   - L1（0円・メアド不要）: AI経営診断
- *   - L3（有料商談前提でない無料相談）: 個別相談
+ * 2026-12 再編: 入口は無料個別相談（45分）ひとつに寄せる。
+ *   - AI経営診断は独立した入口にせず、相談前の事前シートとして一文で触れる
+ *   - ロードマップ講座の案内は「自分で学びたい方へ」に移した
  *   - 「お気軽にご相談ください」単独CTA は禁止（DESIGN.md §10.5）
  */
+import { CONSULT_URL } from "../data/site";
 ---
 
 <div class="cta-block">
   <div class="cta-inner">
     <p class="kicker">次の一歩</p>
-    <h2 class="cta-title">まずは現在地を知るところから。</h2>
+    <h2 class="cta-title">今どこにいて、AI経営まであと何段か。</h2>
     <p class="cta-lead">
-      急いで契約する必要はありません。段階的に関われます。
+      まずは無料個別相談（45分）で、一緒に確かめるところから。急いで契約する必要はありません。
     </p>
 
     <div class="cta-grid">
-      <a class="cta-card cta-card--l1" href="/diagnose/">
-        <span class="cta-level">L1 / 0円・メアド不要</span>
-        <h3 class="cta-card-title">AI経営診断を受ける（無料）</h3>
-        <p class="cta-card-desc">
-          10問・3分で自社のDX Lvと、AI経営まで残り何段かがわかります。処方箋として推奨商品もお見せします。
-        </p>
-        <span class="cta-card-link">診断を始める →</span>
-      </a>
-
-      <a class="cta-card cta-card--l3" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">
-        <span class="cta-level">L3 / 無料個別相談</span>
+      <a class="cta-card cta-card--l3" href={CONSULT_URL} target="_blank" rel="noopener noreferrer">
+        <span class="cta-level">無料個別相談（45分）</span>
         <h3 class="cta-card-title">無料個別相談で話す</h3>
         <p class="cta-card-desc">
           営業トークはしません。現在の困りごとを一緒に言語化する 45分です。
@@ -40,7 +31,7 @@
     </div>
 
     <p class="cta-note">
-      じっくり読みたい方には、無料の<a href="/courses/roadmap/">ロードマップ講座</a>もご用意しています。
+      相談の前に、事前シートとして<a href="/diagnose/">AI経営診断（10問・3分）</a>をご用意しています。
     </p>
   </div>
 </div>
@@ -90,7 +81,8 @@
   /* Grid */
   .cta-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
     gap: var(--space-6);
     margin-top: var(--space-4);
   }

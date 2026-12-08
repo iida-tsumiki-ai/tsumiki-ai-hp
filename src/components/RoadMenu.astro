@@ -1,0 +1,322 @@
+---
+/**
+ * RoadMenu — ホーム「AI経営への道のり」①→②→③（2026-12 新設）
+ *
+ * 旧 ApproachCategories（3つの関わり方）と ProductMatrix（Lv.1〜4 × 商品の表）の置き換え。
+ * メニューは Lv とひもづけない。データは src/data/menus.ts。
+ *
+ * 研修❶❷❸:
+ *   ② に組み込むか単発で残すかが決まるまで、消さずに非表示で残す。
+ *   menus.ts の SHOW_TRAININGS_IN_MENU_2 を true にすると ② のカード内に表示される。
+ */
+import { menus, TBD, SHOW_TRAININGS_IN_MENU_2 } from "../data/menus";
+import { productCells } from "../data/products";
+import { CONSULT_URL } from "../data/site";
+
+const trainings = productCells.filter((c) => c.category === "deploy");
+---
+
+<div class="road-block">
+  <header class="road-head">
+    <p class="kicker">AI経営への道のり</p>
+    <h2 class="road-title">① → ② → ③ と、一段ずつ。</h2>
+    <p class="road-lead">
+      社長ご本人がAIを使えるようになり、社内に推進役が育ち、最後は会社全体で回る状態へ。
+      <strong>どこから始めるかは、無料個別相談で一緒に決めます。</strong>
+    </p>
+  </header>
+
+  <ol class="road-list">
+    {
+      menus.map((m) => (
+        <li class="road-card">
+          <header class="road-card-head">
+            <span class="road-step" aria-hidden="true">{m.step}</span>
+            <h3 class="road-card-title">{m.name}</h3>
+          </header>
+          <p class="road-card-summary">{m.summary}</p>
+
+          <dl class="road-specs">
+            <div class="road-spec">
+              <dt>対象</dt>
+              <dd>{m.target}</dd>
+            </div>
+            <div class="road-spec">
+              <dt>成果</dt>
+              <dd>{m.outcome}</dd>
+            </div>
+            <div class="road-spec">
+              <dt>形式</dt>
+              <dd>{m.format}</dd>
+            </div>
+            {m.specs.map((s) => (
+              <div class="road-spec">
+                <dt>{s.label}</dt>
+                <dd class={s.value === TBD ? "is-tbd" : "is-price"}>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {m.note && <p class="road-card-note">{m.note}</p>}
+
+          {m.step === "②" && SHOW_TRAININGS_IN_MENU_2 && (
+            <div class="road-trainings">
+              <p class="road-trainings-title">組み込む研修</p>
+              <ul>
+                {trainings.map((t) => (
+                  <li>
+                    <a href={t.href}>{t.name}</a>
+                    <span>{t.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="road-graduation">
+            <span class="road-graduation-label">卒業の目安</span>
+            <p>{m.graduation}</p>
+          </div>
+
+          {m.href && (
+            <a class="road-card-link" href={m.href}>
+              {m.hrefLabel ?? "詳しく見る"} →
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="road-cta">
+    <a class="btn btn-primary" href={CONSULT_URL} target="_blank" rel="noopener noreferrer">
+      どこから始めるか、無料個別相談で決める
+    </a>
+  </div>
+</div>
+
+<style>
+  .road-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .road-head {
+    max-width: 720px;
+  }
+  .kicker {
+    font-family: var(--font-en);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 var(--space-3) 0;
+  }
+  .road-title {
+    font-family: var(--font-jp-serif);
+    font-size: var(--text-h1);
+    line-height: var(--leading-h1);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-text);
+    margin: 0 0 var(--space-4) 0;
+  }
+  .road-lead {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    color: var(--color-text-body);
+    margin: 0;
+  }
+  .road-lead strong {
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* ①→②→③ のカード列 */
+  .road-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .road-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  /* カード間の矢印 */
+  .road-card:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: calc(var(--space-8) / -2);
+    transform: translate(50%, -50%);
+    font-family: var(--font-en);
+    font-size: 20px;
+    font-weight: var(--weight-bold);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .road-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .road-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-jp-serif);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .road-card-title {
+    font-family: var(--font-jp-serif);
+    font-size: var(--text-h4);
+    line-height: 1.4;
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    margin: 0;
+  }
+  .road-card-summary {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text-body);
+    margin: 0;
+  }
+
+  .road-specs {
+    margin: 0;
+    padding: var(--space-4) 0 0;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .road-spec {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: var(--space-3);
+    align-items: baseline;
+    font-size: var(--text-body-sm);
+    line-height: 1.7;
+  }
+  .road-spec dt {
+    color: var(--color-text-muted);
+  }
+  .road-spec dd {
+    margin: 0;
+    color: var(--color-text);
+  }
+  .road-spec .is-price {
+    font-family: var(--font-en), var(--font-jp);
+    font-weight: var(--weight-semibold);
+    color: #b84a1e;
+    font-feature-settings: "tnum";
+  }
+  .road-spec .is-tbd {
+    color: var(--color-text-muted);
+  }
+
+  .road-card-note {
+    font-size: var(--text-body-sm);
+    color: var(--color-text-body);
+    margin: 0;
+  }
+
+  .road-trainings {
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-md);
+    font-size: var(--text-body-sm);
+  }
+  .road-trainings-title {
+    margin: 0 0 var(--space-2);
+    font-weight: var(--weight-semibold);
+  }
+  .road-trainings ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .road-trainings li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .road-graduation {
+    margin-top: auto;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-warm);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+  }
+  .road-graduation-label {
+    display: block;
+    font-size: var(--text-caption);
+    font-weight: var(--weight-semibold);
+    color: #b84a1e;
+    margin-bottom: 2px;
+  }
+  .road-graduation p {
+    margin: 0;
+    font-size: var(--text-body-sm);
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  .road-card-link {
+    align-self: flex-start;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .road-card-link:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .road-cta {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (max-width: 1023px) {
+    .road-list {
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+    }
+    .road-card:not(:last-child)::after {
+      content: "↓";
+      top: auto;
+      right: 50%;
+      bottom: calc(var(--space-12) / -2);
+      transform: translate(50%, 50%);
+    }
+  }
+  @media (max-width: 640px) {
+    .road-title {
+      font-size: var(--text-h2);
+    }
+  }
+</style>

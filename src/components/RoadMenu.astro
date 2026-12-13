@@ -11,7 +11,7 @@
  */
 import { menus, TBD, SHOW_TRAININGS_IN_MENU_2 } from "../data/menus";
 import { productCells } from "../data/products";
-import { CONSULT_URL } from "../data/site";
+import { CONSULT_PATH } from "../data/site";
 
 const trainings = productCells.filter((c) => c.category === "deploy");
 ---
@@ -89,7 +89,7 @@ const trainings = productCells.filter((c) => c.category === "deploy");
   </ol>
 
   <div class="road-cta">
-    <a class="btn btn-primary" href={CONSULT_URL} target="_blank" rel="noopener noreferrer">
+    <a class="btn btn-primary" href={CONSULT_PATH}>
       どこから始めるか、無料個別相談で決める
     </a>
   </div>

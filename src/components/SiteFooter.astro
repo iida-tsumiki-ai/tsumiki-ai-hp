@@ -5,6 +5,8 @@
  * DESIGN.md §5: 背景 #1A3A5F / リンクはアンダーラインなし・ホバーでアクセント
  */
 
+import { NAV_LINKS, CONSULT_PATH } from "../data/site";
+
 const currentYear = new Date().getFullYear();
 ---
 
@@ -33,18 +35,17 @@ const currentYear = new Date().getFullYear();
       <div class="footer-col">
         <h4 class="footer-col-title">サービス</h4>
         <ul>
-          <li><a href="/courses/">経営者向け講座</a></li>
-          <li><a href="/training/">組織研修</a></li>
-          <li><a href="/support/">AI経営伴走支援</a></li>
+          {NAV_LINKS.filter((l) => l.href !== "/about/").map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
         </ul>
       </div>
 
       <div class="footer-col">
         <h4 class="footer-col-title">最初の一歩</h4>
         <ul>
-          <li><a href="/diagnose/">AI経営診断（無料）</a></li>
-          <li><a href="/courses/roadmap/">ロードマップ講座（無料）</a></li>
-          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">無料個別相談</a></li>
+          <li><a href={CONSULT_PATH}>無料個別相談（45分）</a></li>
+          <li><a href="/diagnose/">事前シート（AI経営診断）</a></li>
         </ul>
       </div>
 
@@ -57,9 +58,8 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">SNS・外部発信</h4>
+        <h4 class="footer-col-title">SNS・連絡先</h4>
         <ul>
-          <li><a href="https://note.com/tsumiki_ai" target="_blank" rel="noopener noreferrer">note（記事・講座）</a></li>
           <li><a href="https://x.com/tsumiki_ai_x" target="_blank" rel="noopener noreferrer">X（旧Twitter）</a></li>
           <li><a href="mailto:info@tsumiki.ai">info@tsumiki.ai</a></li>
         </ul>

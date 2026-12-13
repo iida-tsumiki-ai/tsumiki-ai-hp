@@ -9,25 +9,15 @@
  *   - モバイル: ハンバーガー → warm 背景の全画面オーバーレイ
  */
 
-import { CONSULT_URL } from "../data/site";
-
-type NavLink = { href: string; label: string };
+import { CONSULT_PATH, NAV_LINKS } from "../data/site";
 
 /**
- * ナビ構造: 3形態（講座/研修/伴走）フラット並列 + 会社情報（4本立て）
- * 主力プロダクト（Lv1講座 / AI経営伴走支援）はホーム §3 ProductMatrix で導線維持。
- * ヘッダーは "ツミキAIには3つの届け方がある" を一直線で見せる構造。
- * 経営者合同セミナーは商品ラインナップから外出し（2026-05-03）。
- * /products/ ページは削除し「商品」ナビも撤去（ホーム §3 で完結）（2026-05-03）。
+ * ナビ構造（2026-12 再編）: ① 社長のOJT／② エンジニア育成／③ 伴走支援／会社情報
+ * 申込ボタンは相談ページ（/consult/）へ。Google フォームは /consult/ から開く。
  */
-const navLinks: NavLink[] = [
-  { href: "/courses/", label: "経営者講座" },
-  { href: "/training/", label: "組織研修" },
-  { href: "/support/", label: "伴走支援" },
-  { href: "/about/", label: "会社情報" },
-];
+const navLinks = NAV_LINKS;
 
-const ctaPrimaryHref = CONSULT_URL;
+const ctaPrimaryHref = CONSULT_PATH;
 const ctaPrimaryLabel = "無料個別相談（45分）";
 ---
 
@@ -50,7 +40,7 @@ const ctaPrimaryLabel = "無料個別相談（45分）";
     </nav>
 
     <div class="header-cta-group">
-      <a class="header-cta header-cta--primary" href={ctaPrimaryHref} target="_blank" rel="noopener noreferrer">{ctaPrimaryLabel}</a>
+      <a class="header-cta header-cta--primary" href={ctaPrimaryHref}>{ctaPrimaryLabel}</a>
     </div>
 
     <button
@@ -94,7 +84,7 @@ const ctaPrimaryLabel = "無料個別相談（45分）";
       </nav>
 
       <div class="mobile-cta-group">
-        <a class="mobile-cta mobile-cta--primary" href={ctaPrimaryHref} target="_blank" rel="noopener noreferrer" data-nav-link>
+        <a class="mobile-cta mobile-cta--primary" href={ctaPrimaryHref} data-nav-link>
           {ctaPrimaryLabel} →
         </a>
       </div>

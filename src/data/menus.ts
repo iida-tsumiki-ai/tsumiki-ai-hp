@@ -4,11 +4,13 @@
  * 方針:
  *   - 入口は無料個別相談（45分）ひとつ。メニューは ①→②→③ の3本
  *   - 名前はすべて仮称。表示名はここだけ直せばトップに反映される
- *   - 料金・期間は、既存サイトにある数字（研修¥5万／¥10万／¥20万、伴走 月¥10〜30万、
- *     相談45分、メンバーシップ月¥3,000）以外は書かず「要検討」と表示する
+ *   - 料金・期間は、決まった数字（相談45分、②合計10時間＝2時間×5回、
+ *     伴走 ¥6,000/時間・月20〜40時間＝月¥12〜24万〔税抜〕）以外は書かず「要検討」と表示する
  *   - Lv.1〜4 の階段とはひもづけない（Lv はヒーローの階段図だけで扱う）
- *   - graduation（卒業の目安）は下書き。代表確認待ち
+ *   - 中身の正本は docs/superpowers/specs/2026-12-13-site-redesign-design.md
  */
+
+import { SUPPORT_PRICE_RANGE } from "./site";
 
 export const TBD = "要検討";
 
@@ -43,20 +45,24 @@ export const menus: Menu[] = [
     outcome: "社長が自社の実際の仕事でAIを使い、社員に具体的に頼めるようになる",
     format: "社長の実務を題材にした個別セッション",
     specs: [{ label: "料金", value: TBD }],
-    graduation: "自分の仕事でAIを使い、社員に「この仕事をAIでこう進めてほしい」と具体的に頼めたら卒業。",
+    graduation: "3つの仕組みが動いていて、社員に「この仕事をAIでこう進めてほしい」と具体的に頼めたら卒業。",
+    href: "/services/ojt/",
+    hrefLabel: "OJTの詳細を見る",
   },
   {
     step: "②",
-    name: "社内AI担当者 育成コース",
-    summary: "社内で推進役になる方を、自社の業務を題材に育てます。",
-    target: "推進役になる社員",
-    outcome: "一定期間で、自社の業務を1つ以上AIで改善できる担当者が育つ",
-    format: "集合研修＋自社の業務課題を実践＋レビュー",
+    name: "社内AIエンジニア 育成コース",
+    summary: "現場の困りごとを聞き取り、解決する道具を自分で作れる社員を育てます。",
+    target: "新しいツールを自分から試す社員",
+    outcome: "Claude Code を自在に使い、Vibe Coding で社内アプリを作れる人が育つ",
+    format: "2時間×5回の実践コース（自社の業務を題材に）",
     specs: [
+      { label: "時間", value: "合計10時間（2時間×5回）" },
       { label: "料金", value: TBD },
-      { label: "期間", value: TBD },
     ],
-    graduation: "担当者が自社の業務を1つ以上、AIで改善しきれたら卒業。",
+    graduation: "現場の困りごとから作った社内アプリが、社内で実際に使われていたら卒業。",
+    href: "/services/engineer/",
+    hrefLabel: "育成コースの詳細を見る",
   },
   {
     step: "③",
@@ -65,7 +71,7 @@ export const menus: Menu[] = [
     target: "経営者＋現場",
     outcome: "業務効率化と付加価値づくりが社内で回り、半年で自走する",
     format: "戦略・実装・運用・自走まで段階的に支援",
-    specs: [{ label: "料金", value: "月¥10〜30万" }],
+    specs: [{ label: "料金", value: SUPPORT_PRICE_RANGE }],
     graduation: "ツミキAIがいなくても、業務効率化と付加価値づくりが社内で回り続けたら卒業。",
     note: "社外CTOとして関わります。",
     href: "/support/",

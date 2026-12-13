@@ -1,0 +1,127 @@
+---
+/**
+ * /services/ojt/ — ① 社長のためのAI活用OJT（2026-12 新設）
+ * 設計書: docs/superpowers/specs/2026-12-13-site-redesign-design.md §5.2
+ * 方針: 社長が自社の材料で「3つの仕組み」を作り上げたら卒業。料金・回数・期間は要検討。
+ * Claude Duet / Remote Control の提供条件は 2026-12-13 に公式情報で確認
+ *   （Duet: 日本で Pro・Max・Ultra・Team。Remote Control: Pro 以上）。
+ */
+import Layout from "../../../layouts/Layout.astro";
+import "../../../styles/service-page.css";
+import { CONSULT_PATH } from "../../../data/site";
+import { menus, TBD } from "../../../data/menus";
+
+const menu = menus.find((m) => m.step === "①")!;
+
+const builds = [
+  {
+    num: "01",
+    title: "社長の分身ファイル",
+    body: "判断の基準、会社の事情、よく書く文章を Claude に覚えさせます。Claude Code の基礎はここで身につけます。社員への連絡や議事録など「書く仕事」を、社長らしい言葉のまままかせられるようになります。",
+  },
+  {
+    num: "02",
+    title: "自社の経営ダッシュボード",
+    body: "売上や会計などのデータを Claude Code に読ませて、毎日見たい数字が一目でわかる画面を作ります。ここでコーディングも実際に体験します。「AIに作らせる」とはどういうことかが、手でわかります。",
+  },
+  {
+    num: "03",
+    title: "スマホで回る仕組み",
+    body: "数字の変化や対応が必要なことを、Claude Duet がスマホに知らせてくれるようにします。そのままスマホから Remote Control でパソコンの Claude Code に指示を出し、作業を進めてもらえます。パソコンの前にいない時間が長い社長のための仕組みです。",
+  },
+];
+
+const repUses = [
+  "取引先とのチャットの新着を、案件ごとに仕分けて、自分あての依頼だけをタスクに取り出す",
+  "届いた請求書を読み取って明細にし、振込データまで作る",
+  "カレンダーの作業時間ごとに、やるタスクを割り当てて、朝に一覧で確かめる",
+  "SNS 用の動画に、字幕とロゴを自動で付ける",
+];
+---
+
+<Layout
+  title="① 社長のためのAI活用OJT — ツミキAI"
+  description="社長ご本人が、自社の材料で「分身ファイル」「経営ダッシュボード」「スマホで回る仕組み」の3つを作り上げるOJT。Claude Code の基礎からコーディング体験、Claude Duet でのスマホ活用まで。"
+>
+  <div class="svc">
+    <section class="page-section page-section--warm">
+      <div class="page-container hero">
+        <p class="kicker">AI経営への道のり ①</p>
+        <h1 class="hero-title"><span class="hero-step">①</span>{menu.name}</h1>
+        <p class="hero-lead">
+          {menu.summary}<br />
+          社長が自分の会社の材料で、<strong>3つの仕組みを作り上げる</strong>ところまで一緒に進めます。
+        </p>
+        <dl class="facts">
+          <div class="fact"><dt>対象</dt><dd>経営者ご本人（パソコンに向かう時間が少ない方こそ）</dd></div>
+          <div class="fact"><dt>進め方</dt><dd>{menu.format}</dd></div>
+          <div class="fact"><dt>料金</dt><dd class="is-tbd">{TBD}</dd></div>
+          <div class="fact"><dt>回数・期間</dt><dd class="is-tbd">{TBD}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-container">
+        <div class="sec-head">
+          <p class="sec-kicker">作り上げる3つ</p>
+          <h2 class="sec-title">基礎も、コーディングも、作りながら身につけます。</h2>
+          <p class="sec-lead">
+            使うのは Claude Code。講義を聞くだけでは終わらせず、社長ご自身の仕事と会社のデータで、明日から使う仕組みを作ります。
+          </p>
+        </div>
+        <ol class="cards">
+          {
+            builds.map((b) => (
+              <li class="card">
+                <span class="card-num">{b.num}</span>
+                <h3 class="card-title">{b.title}</h3>
+                <p class="card-body">{b.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="note">※ Claude Code・Claude Duet・Remote Control は、Claude の有料プラン（Pro 以上）で使えます（2026年12月時点）。</p>
+      </div>
+    </section>
+
+    <section class="page-section page-section--subtle">
+      <div class="page-container">
+        <div class="sec-head">
+          <p class="sec-kicker">代表はこう使っています</p>
+          <h2 class="sec-title">教える前に、自分の会社で毎日回しています。</h2>
+          <p class="sec-lead">
+            代表の飯田は、自分の仕事の多くを Claude Code で回しています。たとえば次のようなことです。OJT では、こうした実物をお見せしながら進めます。
+          </p>
+        </div>
+        <ul class="plain-list">
+          {repUses.map((u) => <li>{u}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-container">
+        <div class="graduation">
+          <p class="graduation-label">卒業の目安</p>
+          <p class="graduation-text">{menu.graduation}</p>
+        </div>
+        <p class="sec-lead" style="margin-top: var(--space-8);">
+          社長が具体的に頼めるようになったら、次は受け止める社員の番です。
+          <a href="/services/engineer/">② 社内AIエンジニア 育成コース</a>で、頼まれた仕事を道具にできる人を育てます。
+          経営と現場の両方をまとめて進めたい場合は、<a href="/support/">③ 伴走支援</a>もあります。
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section page-section--warm">
+      <div class="page-container final">
+        <h2 class="final-title">まずは、無料個別相談（45分）から。</h2>
+        <p class="final-lead">今どこにいて、AI経営まであと何段か。OJT が合うかどうかも含めて、一緒に確かめます。</p>
+        <div class="final-ctas">
+          <a class="btn btn-primary btn-lg" href={CONSULT_PATH}>無料個別相談（45分）について見る</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

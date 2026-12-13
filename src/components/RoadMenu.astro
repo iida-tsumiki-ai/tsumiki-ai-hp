@@ -9,7 +9,7 @@
  *   ② に組み込むか単発で残すかが決まるまで、消さずに非表示で残す。
  *   menus.ts の SHOW_TRAININGS_IN_MENU_2 を true にすると ② のカード内に表示される。
  */
-import { menus, TBD, SHOW_TRAININGS_IN_MENU_2 } from "../data/menus";
+import { menus, TBD, ESTIMATE, SHOW_TRAININGS_IN_MENU_2 } from "../data/menus";
 import { productCells } from "../data/products";
 import { CONSULT_PATH } from "../data/site";
 
@@ -52,7 +52,7 @@ const trainings = productCells.filter((c) => c.category === "deploy");
             {m.specs.map((s) => (
               <div class="road-spec">
                 <dt>{s.label}</dt>
-                <dd class={s.value === TBD ? "is-tbd" : "is-price"}>{s.value}</dd>
+                <dd class={s.value === TBD || s.value === ESTIMATE ? "is-tbd" : "is-price"}>{s.value}</dd>
               </div>
             ))}
           </dl>

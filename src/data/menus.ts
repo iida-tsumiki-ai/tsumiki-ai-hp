@@ -5,7 +5,7 @@
  *   - 入口は無料個別相談（45分）ひとつ。メニューは ①→②→③ の3本
  *   - 名前はすべて仮称。表示名はここだけ直せばトップに反映される
  *   - 料金・期間は、決まった数字（相談45分、②合計10時間＝2時間×5回、
- *     伴走 ¥6,000/時間・月20〜40時間＝月¥12〜24万〔税抜〕）以外は書かず「要検討」と表示する
+ *     伴走 ¥6,000/時間・月20〜40時間＝月¥12〜24万〔税抜〕）以外は書かず「要検討」と表示する。①② の料金は「別途お見積もり」
  *   - Lv.1〜4 の階段とはひもづけない（Lv はヒーローの階段図だけで扱う）
  *   - 中身の正本は docs/superpowers/specs/2026-12-13-site-redesign-design.md
  */
@@ -13,6 +13,8 @@
 import { SUPPORT_PRICE_RANGE } from "./site";
 
 export const TBD = "要検討";
+/** ①② の料金（2026-12-13 代表決定：個別見積もり） */
+export const ESTIMATE = "別途お見積もり";
 
 export type MenuSpec = { label: string; value: string };
 
@@ -44,7 +46,7 @@ export const menus: Menu[] = [
     target: "経営者本人",
     outcome: "社長が自社の実際の仕事でAIを使い、社員に具体的に頼めるようになる",
     format: "社長の実務を題材にした個別セッション",
-    specs: [{ label: "料金", value: TBD }],
+    specs: [{ label: "料金", value: ESTIMATE }],
     graduation: "3つの仕組みが動いていて、社員に「この仕事をAIでこう進めてほしい」と具体的に頼めたら卒業。",
     href: "/services/ojt/",
     hrefLabel: "OJTの詳細を見る",
@@ -58,7 +60,7 @@ export const menus: Menu[] = [
     format: "2時間×5回の実践コース（自社の業務を題材に）",
     specs: [
       { label: "時間", value: "合計10時間（2時間×5回）" },
-      { label: "料金", value: TBD },
+      { label: "料金", value: ESTIMATE },
     ],
     graduation: "現場の困りごとから作った社内アプリが、社内で実際に使われていたら卒業。",
     href: "/services/engineer/",

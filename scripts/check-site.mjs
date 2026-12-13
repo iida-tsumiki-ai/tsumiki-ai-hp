@@ -185,6 +185,14 @@ check("diagnose-config", (fail) => {
   for (const r of recs) if (!(r in expected)) fail(`recommend '${r}' は存在しないメニュー`);
 });
 
+// ①② の料金は「別途お見積もり」（2026-12-13 代表決定）
+check("estimate-price", (fail) => {
+  for (const f of ["index.html", "services/ojt/index.html", "services/engineer/index.html"]) {
+    const h = read(f);
+    if (!h.includes("別途お見積もり")) fail(`${f} に「別途お見積もり」がない`);
+  }
+});
+
 check("form-script", (fail) => {
   // 反映用の関数（古い項目名を探すために旧称を含む）とコメント行は対象外。利用者に見える文言だけを調べる
   const src = fs.readFileSync(FORM_SCRIPT, "utf8");

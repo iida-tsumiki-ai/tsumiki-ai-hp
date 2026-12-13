@@ -3,12 +3,12 @@
  * /services/engineer/ — ② 社内AIエンジニア 育成コース（2026-12 新設）
  * 設計書: docs/superpowers/specs/2026-12-13-site-redesign-design.md §5.3
  * 方針: 合計10時間（2時間×5回）。Claude Code を自在に使い、Vibe Coding で社内アプリを作れる人を育てる。
- *       「FDE」という言葉は使わず言い換える。料金は要検討。
+ *       「FDE」という言葉は使わず言い換える。料金は別途お見積もり。
  */
 import Layout from "../../../layouts/Layout.astro";
 import "../../../styles/service-page.css";
 import { CONSULT_PATH } from "../../../data/site";
-import { menus, TBD } from "../../../data/menus";
+import { menus, ESTIMATE } from "../../../data/menus";
 
 const menu = menus.find((m) => m.step === "②")!;
 
@@ -75,7 +75,7 @@ const sessions = [
           <div class="fact"><dt>時間</dt><dd>合計10時間（2時間×5回）</dd></div>
           <div class="fact"><dt>対象</dt><dd>{menu.target}</dd></div>
           <div class="fact"><dt>題材</dt><dd>自社の実際の業務</dd></div>
-          <div class="fact"><dt>料金</dt><dd class="is-tbd">{TBD}</dd></div>
+          <div class="fact"><dt>料金</dt><dd class="is-tbd">{ESTIMATE}</dd></div>
         </dl>
       </div>
     </section>

@@ -1,0 +1,160 @@
+---
+/**
+ * /services/engineer/ — ② 社内AIエンジニア 育成コース（2026-12 新設）
+ * 設計書: docs/superpowers/specs/2026-12-13-site-redesign-design.md §5.3
+ * 方針: 合計10時間（2時間×5回）。Claude Code を自在に使い、Vibe Coding で社内アプリを作れる人を育てる。
+ *       「FDE」という言葉は使わず言い換える。料金は要検討。
+ */
+import Layout from "../../../layouts/Layout.astro";
+import "../../../styles/service-page.css";
+import { CONSULT_PATH } from "../../../data/site";
+import { menus, TBD } from "../../../data/menus";
+
+const menu = menus.find((m) => m.step === "②")!;
+
+const people = [
+  {
+    title: "中心：新しいツールを自分から試す社員",
+    body: "ChatGPT や Gemini を、言われる前に仕事で使い始めている人です。IT 部門である必要はありません。営業や経理にも多くいます。好奇心とエネルギーが、このコースのいちばんの原動力です。",
+  },
+  {
+    title: "題材を出す役：業務を上から下まで説明できる社員",
+    body: "自分の部署の仕事の流れを、最初から最後まで説明できる中堅の方です。どの困りごとを道具にするかを決めるときに力を発揮します。",
+  },
+];
+
+const sessions = [
+  {
+    no: "第1回",
+    title: "Claude Code の基礎",
+    body: "導入、指示の出し方、CLAUDE.md、ファイル操作、社内での情報の扱い方のルール",
+    homework: "毎日の仕事で使ってみる",
+  },
+  {
+    no: "第2回",
+    title: "Claude Code の応用",
+    body: "スキル、定時の自動実行、Google Workspace などのツールとのつなぎ込み",
+    homework: "自分の定型業務を1つ自動化する",
+  },
+  {
+    no: "第3回",
+    title: "Vibe Coding ①",
+    body: "現場の困りごとを聞き取り、作る社内アプリを決めて、手元で動く最初の版を作る",
+    homework: "現場の人に触ってもらう",
+  },
+  {
+    no: "第4回",
+    title: "Vibe Coding ②",
+    body: "スプレッドシートなどのデータとつなぎ、現場の声をもとに直す",
+    homework: "直した版を現場で使ってもらう",
+  },
+  {
+    no: "第5回",
+    title: "Vibe Coding ③ 本番の環境づくり",
+    body: "GitHub でコードと変更の履歴を管理し、Cloudflare で社員だけが開けるように社内に公開する。秘密情報の扱い方",
+    homework: "―",
+  },
+];
+---
+
+<Layout
+  title="② 社内AIエンジニア 育成コース — ツミキAI"
+  description="合計10時間（2時間×5回）で、Claude Code を自在に使い、Vibe Coding で社内アプリを作れる社員を育てるコース。GitHub・Cloudflare を使った本番の環境づくりまで。"
+>
+  <div class="svc">
+    <section class="page-section page-section--warm">
+      <div class="page-container hero">
+        <p class="kicker">AI経営への道のり ②</p>
+        <h1 class="hero-title"><span class="hero-step">②</span>{menu.name}</h1>
+        <p class="hero-lead">
+          {menu.summary}<br />
+          現場に入り込んで困りごとを聞き取り、<strong>解決する道具を自分で作れるエンジニア</strong>を、社内に育てます。
+          使うのは Claude Code と Vibe Coding（AIと対話しながらアプリを作る方法）です。
+        </p>
+        <dl class="facts">
+          <div class="fact"><dt>時間</dt><dd>合計10時間（2時間×5回）</dd></div>
+          <div class="fact"><dt>対象</dt><dd>{menu.target}</dd></div>
+          <div class="fact"><dt>題材</dt><dd>自社の実際の業務</dd></div>
+          <div class="fact"><dt>料金</dt><dd class="is-tbd">{TBD}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-container">
+        <div class="sec-head">
+          <p class="sec-kicker">どんな人を選ぶか</p>
+          <h2 class="sec-title">肩書きより、好奇心と業務の知識で選びます。</h2>
+        </div>
+        <ul class="cards cards--2">
+          {
+            people.map((p) => (
+              <li class="card">
+                <h3 class="card-title">{p.title}</h3>
+                <p class="card-body">{p.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section page-section--subtle">
+      <div class="page-container">
+        <div class="sec-head">
+          <p class="sec-kicker">カリキュラム</p>
+          <h2 class="sec-title">合計10時間で、作って、使ってもらうところまで。</h2>
+          <p class="sec-lead">
+            2時間×5回。回と回の間は1〜2週間あけ、その間に自分の部署で実際に試してもらいます。
+            第3回からは、ひとつの社内アプリを最後まで育てます。
+          </p>
+        </div>
+        <table class="sessions">
+          <thead>
+            <tr><th scope="col">回</th><th scope="col">内容</th><th scope="col">次の回までの宿題</th></tr>
+          </thead>
+          <tbody>
+            {
+              sessions.map((s) => (
+                <tr>
+                  <td class="session-no">{s.no}</td>
+                  <td data-label="内容">
+                    <span class="session-title">{s.title}</span>
+                    {s.body}
+                  </td>
+                  <td data-label="宿題">{s.homework}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="note">※ 第1回の前に、GitHub と Cloudflare のアカウントをご用意いただきます（手順はお送りします）。Claude Code は Claude の有料プラン（Pro 以上）で使えます。</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-container">
+        <div class="graduation">
+          <p class="graduation-label">卒業の目安</p>
+          <p class="graduation-text">
+            Claude Code を毎日の仕事で使いこなし、現場の困りごとから作った社内アプリを、GitHub で管理し、Cloudflare で社内に公開して、実際に使われていること。
+          </p>
+        </div>
+        <p class="sec-lead" style="margin-top: var(--space-8);">
+          社長が先に使い方を知っておくと、社員に何を頼めばよいかがはっきりします。<a href="/services/ojt/">① 社長のためのAI活用OJT</a>から始めるのがおすすめです。
+          育った社員と一緒に、経営と現場の両方を進めたい場合は<a href="/support/">③ 伴走支援</a>へ。
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section page-section--warm">
+      <div class="page-container final">
+        <h2 class="final-title">まずは、無料個別相談（45分）から。</h2>
+        <p class="final-lead">誰を選ぶか、何を題材にするかも含めて、相談で一緒に考えます。</p>
+        <div class="final-ctas">
+          <a class="btn btn-primary btn-lg" href={CONSULT_PATH}>無料個別相談（45分）について見る</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

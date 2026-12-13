@@ -162,7 +162,13 @@ check("diagnose-links", (fail) => {
 });
 
 check("form-script", (fail) => {
-  const g = fs.readFileSync(FORM_SCRIPT, "utf8");
+  // 反映用の関数（古い項目名を探すために旧称を含む）とコメント行は対象外。利用者に見える文言だけを調べる
+  const src = fs.readFileSync(FORM_SCRIPT, "utf8");
+  const cut = src.indexOf("function runUpdateForRedesign202612");
+  const g = (cut >= 0 ? src.slice(0, cut) : src)
+    .split("\n")
+    .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line))
+    .join("\n");
   for (const w of ["note.com", "AI駆動"]) if (g.includes(w)) fail(`create-contact-form.gs に「${w}」`);
 });
 

@@ -6,7 +6,8 @@
  *   - updateForm(formId) … 既存フォームの「説明文」を更新したい時に手動で実行
  *   - onFormSubmit(e)    … フォーム送信時の自動処理
  *                          (1) info@tsumiki.ai へ通知メール送信
- *                          (2) 申込者へ自動返信メール送信(ロードマップ講座/AI駆動経営診断のリンク付き)
+ *                          (2) 申込者へ自動返信メール送信(事前シート=AI経営診断のリンク付き)
+ *   - runUpdateForRedesign202612() … 2026-12 のサイト再編(①②③・note 廃止)を既存フォームに反映する
  *
  * ▼ 初回手順
  *   1. https://script.google.com/ で「新しいプロジェクト」を作成
@@ -21,17 +22,16 @@
 const NOTIFY_EMAIL = "info@tsumiki.ai";
 const FORM_TITLE = "ツミキAI 無料個別相談 申込フォーム";
 const PRIVACY_URL = "https://tsumiki.ai/privacy/";
-const ROADMAP_URL = "https://note.com/tsumiki_ai";
 const DIAGNOSE_URL = "https://tsumiki.ai/diagnose/";
 
 const FORM_DESC =
   "中小企業経営者向けの AI内製化伴走ブランド「ツミキAI」へのお問い合わせ・相談申込フォームです。\n" +
   "営業トークはしません。現在の困りごとを一緒に言語化し、次の一手を整理する時間として活用ください。\n\n" +
   "▼ お申込後の流れ\n" +
-  "① 自動返信メールで「ロードマップ講座(無料)」と「AI駆動経営診断」のリンクをお送りします\n" +
+  "① 自動返信メールで、事前シート(AI経営診断・10問・3分)のリンクをお送りします(記入は任意です)\n" +
   "② 3営業日以内に代表の飯田からご連絡いたします(メール / 電話 / Google Meet / 訪問)\n" +
-  "③ 30分の無料個別相談で、現状ヒアリングと次の一手を整理します\n" +
-  "④ 必要に応じて、講座 / 研修 / 伴走支援などをご案内します(無理な営業はしません)";
+  "③ 45分の無料個別相談で、今どこにいて、AI経営まであと何段かを一緒に確かめます\n" +
+  "④ 必要に応じて、① 社長のためのAI活用OJT / ② 社内AIエンジニア 育成コース / ③ 伴走支援 をご案内します(無理な営業はしません)";
 
 const INDUSTRY_CHOICES = [
   "IT・ソフトウェア",
@@ -49,7 +49,20 @@ const INDUSTRY_CHOICES = [
 
 const CONFIRMATION_MESSAGE =
   "お申込ありがとうございます。\n3営業日以内に代表の飯田よりご連絡いたします。\n\n" +
-  "ご記入いただいたメールアドレス宛に、ロードマップ講座(無料)と AI駆動経営診断 のリンクを含む自動返信メールをお送りしております。";
+  "ご記入いただいたメールアドレス宛に、事前シート(AI経営診断)のリンクを含む自動返信メールをお送りしております。";
+
+// 2026-12 再編後の項目(createForm と runUpdateForRedesign202612 で共有)
+const SECTION_STATUS_TITLE = "AI経営の現状";
+const DIAGNOSE_Q_TITLE = "事前シート(AI経営診断)はご記入済みですか?";
+const DIAGNOSE_Q_CHOICES = ["はい(記入済み)", "いいえ", "これから記入する"];
+const INTEREST_Q_TITLE = "関心のある関わり方(複数選択可)";
+const INTEREST_CHOICES = [
+  "① 社長のためのAI活用OJT",
+  "② 社内AIエンジニア 育成コース",
+  "③ 伴走支援(月¥12〜24万・税抜)",
+  "まだわからない(相談しながら整理したい)",
+];
+const SOURCE_CHOICES = ["Google検索", "SNS(X)", "紹介", "セミナー", "その他"];
 
 // ============================================================
 // 新規フォーム作成
@@ -117,12 +130,12 @@ function applyItems_(form) {
     ])
     .setRequired(true);
 
-  // === セクション3: AI駆動経営の現状 ===
-  form.addPageBreakItem().setTitle("AI駆動経営の現状");
+  // === セクション3: AI経営の現状 ===
+  form.addPageBreakItem().setTitle(SECTION_STATUS_TITLE);
   form
     .addMultipleChoiceItem()
-    .setTitle("AI駆動経営診断は受診しましたか?")
-    .setChoiceValues(["はい(受診済み)", "いいえ", "これから受ける"])
+    .setTitle(DIAGNOSE_Q_TITLE)
+    .setChoiceValues(DIAGNOSE_Q_CHOICES)
     .setRequired(true);
   form
     .addMultipleChoiceItem()
@@ -143,13 +156,8 @@ function applyItems_(form) {
     .setRequired(true);
   form
     .addCheckboxItem()
-    .setTitle("関心のある関わり方(複数選択可)")
-    .setChoiceValues([
-      "経営者講座(月¥3,000のメンバーシップ)",
-      "担当者研修(¥5万〜20万)",
-      "AI駆動経営伴走支援(月¥10〜30万)",
-      "まだ漠然としていて、相談しながら整理したい",
-    ]);
+    .setTitle(INTEREST_Q_TITLE)
+    .setChoiceValues(INTEREST_CHOICES);
 
   // === セクション5: 連絡方法 ===
   form.addPageBreakItem().setTitle("連絡方法");
@@ -168,7 +176,7 @@ function applyItems_(form) {
   form
     .addMultipleChoiceItem()
     .setTitle("ツミキAIをどこで知りましたか?")
-    .setChoiceValues(["Google検索", "SNS(X / note)", "紹介", "セミナー", "その他"]);
+    .setChoiceValues(SOURCE_CHOICES);
 
   // === セクション7: 同意 ===
   form
@@ -349,14 +357,11 @@ function buildAutoReplyBody_(userName) {
     "この度はツミキAIへお問い合わせいただき、誠にありがとうございます。",
     "代表の飯田です。お申込内容を確認のうえ、3営業日以内にあらためてご連絡いたします。",
     "",
-    "ご連絡をお待ちいただく間、よろしければ以下もご活用ください。",
+    "ご連絡をお待ちいただく間、よろしければ以下をご活用ください。",
     "",
-    "▼ ロードマップ講座(無料)",
-    "  AI駆動経営までの全体像を、4ステージで整理した無料記事です。",
-    "  " + ROADMAP_URL,
-    "",
-    "▼ AI駆動経営診断(10問・3分)",
-    "  自社のDXLvと、AI駆動経営まで残り何段かが分かります。",
+    "▼ 事前シート(AI経営診断・10問・3分)",
+    "  自社のDXLvと、AI経営まで残り何段かが分かります。",
+    "  ご記入いただくと、当日はその結果を見ながら話を進めます(記入は任意です)。",
     "  " + DIAGNOSE_URL,
     "",
     "----",
@@ -365,4 +370,51 @@ function buildAutoReplyBody_(userName) {
     NOTIFY_EMAIL,
     "https://tsumiki.ai/",
   ].join("\n");
+}
+
+// ============================================================
+// 2026-12 サイト再編(①②③・note 廃止)を既存フォームに反映する一発実行用
+//   - 説明文・確認メッセージ(note のロードマップ講座の案内を削除)
+//   - セクション見出し「AI駆動経営の現状」→「AI経営の現状」
+//   - 「AI駆動経営診断は受診しましたか?」→ 事前シートの質問に
+//   - 「関心のある関わり方」の選択肢を ①②③＋まだわからない に
+//   - 「どこで知りましたか」の「SNS(X / note)」→「SNS(X)」
+//   ※ 項目名を変えると、回答スプレッドシートの列見出しも新しい名前になる
+//   ※ 実行は代表の OK のあと(本番フォームに反映される)
+// ============================================================
+function runUpdateForRedesign202612() {
+  const form = FormApp.openById(EXISTING_FORM_ID);
+  form.setDescription(FORM_DESC);
+  form.setConfirmationMessage(CONFIRMATION_MESSAGE);
+  const changed = [];
+
+  for (const item of form.getItems(FormApp.ItemType.PAGE_BREAK)) {
+    if (item.getTitle() === "AI駆動経営の現状") {
+      item.setTitle(SECTION_STATUS_TITLE);
+      changed.push("セクション見出し: " + SECTION_STATUS_TITLE);
+    }
+  }
+  for (const item of form.getItems(FormApp.ItemType.MULTIPLE_CHOICE)) {
+    const t = item.getTitle();
+    if (t === "AI駆動経営診断は受診しましたか?" || t === DIAGNOSE_Q_TITLE) {
+      item.setTitle(DIAGNOSE_Q_TITLE);
+      item.asMultipleChoiceItem().setChoiceValues(DIAGNOSE_Q_CHOICES);
+      changed.push("事前シートの質問");
+    }
+    if (t === "ツミキAIをどこで知りましたか?") {
+      item.asMultipleChoiceItem().setChoiceValues(SOURCE_CHOICES);
+      changed.push("どこで知りましたか: " + SOURCE_CHOICES.join(", "));
+    }
+  }
+  for (const item of form.getItems(FormApp.ItemType.CHECKBOX)) {
+    if (item.getTitle() === INTEREST_Q_TITLE) {
+      item.asCheckboxItem().setChoiceValues(INTEREST_CHOICES);
+      changed.push("関心のある関わり方: " + INTEREST_CHOICES.join(", "));
+    }
+  }
+
+  registerSubmitTrigger_(form);
+  Logger.log("✅ 2026-12 再編の反映完了");
+  for (const c of changed) Logger.log("  - " + c);
+  Logger.log("編集URL: " + form.getEditUrl());
 }

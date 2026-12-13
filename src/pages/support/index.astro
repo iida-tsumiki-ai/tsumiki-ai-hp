@@ -245,23 +245,23 @@ const cantDo = [
     </div>
   </Section>
 
-  <!-- ========== §5 自走事例（D3 スタブ） ========== -->
+  <!-- ========== §5 事例（準備中。確かめられない実績は書かない：2026-12） ========== -->
   <Section size="l" background="default">
     <div class="support-container">
       <header class="sec-head">
-        <p class="sec-kicker">自走事例</p>
-        <h2 class="sec-title">伴走を経て、社内で内製化が回るようになった会社の話。</h2>
+        <p class="sec-kicker">事例</p>
+        <h2 class="sec-title">事例は、準備ができ次第ご紹介します。</h2>
         <p class="sec-lead">
-          実際にツミキAIの伴走を経て自走した企業のインタビューを、Phase 2 以降で順次公開します。
-          現在は守秘義務の都合で詳細公開は準備中です。<strong>初回ヒアリングでは、過去案件の構造（業務フロー再設計／AI組込／自走移行）を匿名でお話しできます。</strong>
+          伴走先の事例は、先方の了解をいただけたものから順次公開します。
+          どんな進め方になるかは、無料個別相談で具体的にお話しします。
         </p>
       </header>
       <div class="case-placeholder">
-        <p class="case-placeholder-label">事例詳細は順次公開予定</p>
+        <p class="case-placeholder-label">事例は順次公開予定</p>
         <p class="case-placeholder-body">
-          現状ご紹介できる軸：建築業／製造業／卸売業の中小規模（30〜200名）／請求・受発注・在庫管理のAI化／半年で社内担当者が新規業務にも自分でAIを組み込める状態へ。
+          得意な領域：建築業／製造業／卸売業の請求・受発注・在庫管理のAI化。目標は、半年で社内担当者が新規業務にも自分でAIを組み込める状態です。
         </p>
-        <a class="link-arrow" href={CONSULT_PATH}>過去案件の詳細を聞く →</a>
+        <a class="link-arrow" href={CONSULT_PATH}>進め方を相談する →</a>
       </div>
     </div>
   </Section>
@@ -598,7 +598,7 @@ const cantDo = [
     padding: 0;
     margin: 0 0 var(--space-6) 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-6);
   }
   .plan-card {
@@ -861,7 +861,7 @@ const cantDo = [
     .essence-grid,
     .plan-grid,
     .cantdo-list {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .phase-flow {
       grid-template-columns: repeat(2, 1fr);
@@ -891,5 +891,13 @@ const cantDo = [
     .kpi {
       width: 100%;
     }
+  }
+
+
+  /* 幅の狭いスマホ（320px など）でボタンやカードがはみ出さないように（2026-12） */
+  @media (max-width: 480px) {
+    .btn { white-space: normal; max-width: 100%; text-align: center; }
+    .btn-lg { width: 100%; }
+    .plan-price-main { font-size: min(var(--text-display), 11vw); }
   }
 </style>

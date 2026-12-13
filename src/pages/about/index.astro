@@ -565,4 +565,9 @@ const strengths = [
     .hero-title { font-size: var(--text-h1); }
     .sec-title, .final-title { font-size: var(--text-h2); }
   }
+  /* 幅の狭いスマホ（320px など）でボタンやカードがはみ出さないように（2026-12） */
+  @media (max-width: 480px) {
+    .btn { white-space: normal; max-width: 100%; text-align: center; }
+    .btn-lg { width: 100%; }
+  }
 </style>

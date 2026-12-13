@@ -6,8 +6,9 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const FORM_SCRIPT = path.join(ROOT, "scripts", "create-contact-form.gs");
 
@@ -60,7 +61,12 @@ function require_(fail, rel, words) {
 check("no-note", (fail) => forbid(fail, pages, ["note.com", "メンバーシップ"]));
 
 check("no-old-terms", (fail) =>
-  forbid(fail, pages, ["AI駆動", "月¥10〜30万", "¥100,000", "¥300,000", "Lv1講座"]),
+  forbid(fail, pages, ["AI駆動", "月¥10〜30万", "¥100,000", "¥300,000", "講座"]),
+);
+
+// 確かめられない実績を言い切る文言（2026-12 最終レビューで指摘）
+check("no-unverified-claims", (fail) =>
+  forbid(fail, pages, ["自走した企業", "過去案件", "30〜200名"]),
 );
 
 check("pages-exist", (fail) => {
@@ -159,6 +165,24 @@ check("diagnose-links", (fail) => {
   if (!d) return fail("diagnose/index.html がありません");
   for (const w of ["/services/ojt/", "/services/engineer/", "/support/", "/consult/"]) if (!d.includes(w)) fail(`diagnose/ に ${w} がない`);
   for (const w of ["/training/", "/courses/"]) if (d.includes(w)) fail(`diagnose/ に ${w} が残っている`);
+});
+
+// 事前シートの結果カードは JS で作られるため、渡している設定と判定表を直接調べる
+check("diagnose-config", (fail) => {
+  const d = read("diagnose/index.html");
+  const m = d.match(/window\.DIAGNOSE_CONFIG = (\{.*?\});/s);
+  if (!m) return fail("diagnose/ に window.DIAGNOSE_CONFIG がない");
+  const cfg = JSON.parse(m[1]);
+  if (cfg.consultPath !== "/consult/") fail(`consultPath が ${cfg.consultPath}`);
+  const expected = { ojt: "/services/ojt/", engineer: "/services/engineer/", support: "/support/" };
+  for (const [key, href] of Object.entries(expected)) {
+    const card = cfg.menuCards?.[key];
+    if (!card) fail(`menuCards.${key} がない`);
+    else if (card.href !== href) fail(`menuCards.${key}.href が ${card.href}（期待 ${href}）`);
+  }
+  const recs = [...d.matchAll(/recommend: '([a-z]+)'/g)].map((x) => x[1]);
+  if (recs.length !== 4) fail(`LEVELS の recommend が ${recs.length} 件（期待 4）`);
+  for (const r of recs) if (!(r in expected)) fail(`recommend '${r}' は存在しないメニュー`);
 });
 
 check("form-script", (fail) => {

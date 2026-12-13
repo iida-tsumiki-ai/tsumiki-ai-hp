@@ -190,6 +190,7 @@ check("estimate-price", (fail) => {
   for (const f of ["index.html", "services/ojt/index.html", "services/engineer/index.html"]) {
     const h = read(f);
     if (!h.includes("別途お見積もり")) fail(`${f} に「別途お見積もり」がない`);
+    if (h.includes("要検討")) fail(`${f} に「要検討」が残っている（別途調整に）`);
   }
 });
 

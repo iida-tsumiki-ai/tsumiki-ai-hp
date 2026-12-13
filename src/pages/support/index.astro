@@ -1,20 +1,21 @@
 ---
 /**
- * /support/ — AI経営伴走支援 LP（主力 / カテゴリC）
+ * /support/ — ③ 伴走支援（2026-12 再編で「AI経営への道のり ③」に位置づけ）
+ * 2026-12-13: 料金を ¥6,000/時間 × 月20／30／40時間（税抜）に改定。Lv別の進め方の節を削除（①②③は Lv と結びつけない）
  *
  * 実装方針:
  *   - 11_HPリニューアル_設計書.md §5 ワイヤー（2026-04-27 同期版）に準拠
- *   - 2026-04-28 案α: C列は Lv1-Lv4 を1サービスでカバー（旧4商品統合）
  *   - 3プラン構造（ライト/スタンダード/プレミアム）を価格セクションに反映（2026-04-28 user 提示）
  *   - ブランド言語: 1段ずつ着実に / 自走モデル / 実務を通して作る / DX→AI連続体
  *
  * セクション構成:
- *   §HERO → §1 本質3点 → §2 4フェーズ Flow → §3 Lv別の進め方 →
+ *   §HERO → §1 本質3点 → §2 4フェーズ Flow → （§3 は 2026-12 削除）→
  *   §4 3プラン比較 → §5 自走事例（スタブ） → §6 OBコミュニティ →
  *   §7 できないこと → §8 最終CTA
  */
 import Layout from "../../layouts/Layout.astro";
 import Section from "../../components/Section.astro";
+import { CONSULT_PATH, SUPPORT_PRICE_RANGE } from "../../data/site";
 
 const phases = [
   {
@@ -47,45 +48,15 @@ const phases = [
   },
 ];
 
-const lvFlows = [
-  {
-    lv: "Lv1",
-    stage: "❶ 土台を組む",
-    zone: "DX領域",
-    title: "導入設計・初期学習",
-    body: "クラウド基盤（GWS／MS365）の導入と全社展開、Gemini／Copilot を日常業務に混ぜる初期設計から始めます。「自分たちだけだと立ち上げが止まる」会社にフィットします。",
-  },
-  {
-    lv: "Lv2",
-    stage: "❷ 活用を広げる",
-    zone: "DX領域",
-    title: "業務棚卸し・全社展開",
-    body: "現場が自分で試せる環境を全社に広げ、業務を「やめる／AIに任せる／人がやる」に仕分けます。属人化を解き、データ・情報の置き場を共通化していきます。",
-  },
-  {
-    lv: "Lv3",
-    stage: "❸ 戦略を描く",
-    zone: "AI領域",
-    title: "基幹再設計・組織役割設計",
-    body: "基幹系・重要サービスを API・MCP対応基準で再選定し、Claude Code／API連携で経営判断にデータを接続します。「選定・運用・教育」の組織役割設計まで踏み込みます。",
-  },
-  {
-    lv: "Lv4",
-    stage: "❹ AI経営へ",
-    zone: "AI領域",
-    title: "自律化・内製化定着",
-    body: "業務をエージェントに任せる仕組みを構築し、新規業務も社内で即AI組込できる状態へ。AIと組織が共進化する運営モデルを定着させ、ツミキAIから自走していただきます。",
-  },
-];
 
 const plans = [
   {
     id: "light",
     name: "ライト",
-    price: "¥100,000",
+    price: "¥120,000",
     priceUnit: "/ 月",
     initial: "¥50,000",
-    hours: "15時間 / 月",
+    hours: "20時間 / 月",
     target: "小さく始めたい方におすすめ",
     features: [
       "月次定例（オンライン）",
@@ -98,7 +69,7 @@ const plans = [
   {
     id: "standard",
     name: "スタンダード",
-    price: "¥200,000",
+    price: "¥180,000",
     priceUnit: "/ 月",
     initial: "¥50,000",
     hours: "30時間 / 月",
@@ -115,16 +86,16 @@ const plans = [
   {
     id: "premium",
     name: "プレミアム",
-    price: "¥300,000",
+    price: "¥240,000",
     priceUnit: "/ 月",
     initial: "¥50,000",
-    hours: "45時間 / 月",
+    hours: "40時間 / 月",
     target: "完全伴走を希望の方におすすめ",
     features: [
       "週次定例＋随時ミーティング",
       "Google Chat／メール常時相談",
       "基幹系再選定・データ戦略",
-      "組織役割設計・社外CTO機能",
+      "組織の役割設計",
       "経営層〜現場まで一気通貫伴走",
     ],
     isFlagship: false,
@@ -148,30 +119,28 @@ const cantDo = [
 ---
 
 <Layout
-  title="AI経営伴走支援 — ツミキAI"
-  description="社外CTOとして、戦略→実装→運用→自走まで一気通貫で伴走。Lv1-Lv4を1サービスでカバー。月¥10〜30万 / 半年で自走。3プラン（ライト/スタンダード/プレミアム）から選べます。"
+  title="③ 伴走支援 — ツミキAI"
+  description={`経営者と現場の両方に入り、戦略→実装→運用→自走まで伴走します。${SUPPORT_PRICE_RANGE}／半年で自走。3プラン（ライト/スタンダード/プレミアム）から選べます。`}
 >
   <!-- ========== §HERO ========== -->
   <Section size="l" background="warm">
     <div class="support-container hero">
-      <p class="kicker">C. 一緒に実行する — AI経営伴走支援</p>
+      <p class="kicker">AI経営への道のり ③ — 伴走支援</p>
       <h1 class="hero-title">
         1段ずつ、着実に。<br />
         <span class="hero-accent">AI経営を、現場で。</span>
       </h1>
       <p class="hero-lead">
-        社外CTOとして、戦略→実装→運用→自走まで一気通貫で伴走します。
-        Lv1（導入設計）から Lv4（自律化・内製化）まで、<strong>現在地に応じた進め方</strong>で、
-        最終的に自社で内製化できる「<strong>AI経営の会社</strong>」へ。
+        社外CTOとして経営者と現場の両方に入り、戦略→実装→運用→自走まで一気通貫で伴走します。
+        <strong>会社の現在地に応じた進め方</strong>で、最終的に自社で内製化できる「<strong>AI経営の会社</strong>」へ。
       </p>
       <div class="hero-kpi">
-        <div class="kpi"><span class="kpi-num">月¥10〜30万</span><span class="kpi-label">3プランから選べます</span></div>
+        <div class="kpi"><span class="kpi-num">月¥12〜24万</span><span class="kpi-label">3プランから選べます（税抜）</span></div>
         <div class="kpi"><span class="kpi-num">半年</span><span class="kpi-label">で自走できる状態へ</span></div>
-        <div class="kpi"><span class="kpi-num">Lv1-Lv4</span><span class="kpi-label">を1サービスでカバー</span></div>
+        <div class="kpi"><span class="kpi-num">①②</span><span class="kpi-label">の成果を社内で回し続ける</span></div>
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">無料個別相談を予約する</a>
-        <a class="btn btn-secondary" href="/diagnose/">AI経営診断 — 残り◯段 を測る</a>
+        <a class="btn btn-primary" href={CONSULT_PATH}>無料個別相談（45分）について見る</a>
       </div>
     </div>
   </Section>
@@ -186,9 +155,9 @@ const cantDo = [
       <ul class="essence-grid">
         <li class="essence-card">
           <div class="essence-num">01</div>
-          <h3 class="essence-title">社外CTOとして経営に伴走</h3>
+          <h3 class="essence-title">経営者の右腕として伴走</h3>
           <p class="essence-body">
-            業務システムベンダーではなく、経営者の右腕としてAI戦略全体に伴走します。弥生株式会社で中小企業向けプロダクトを6年担当した現場感覚と、EC事業経営の失敗体験から、中小企業の意思決定をサポートします。
+            業務システムベンダーではなく、経営者の右腕としてAI戦略全体に伴走します。①で社長が作った仕組みと、②で育った社員の両方に伴走し、経営と現場をつなぎます。弥生株式会社で中小企業向けプロダクトを6年担当した現場感覚と、EC事業経営の失敗体験から、中小企業の意思決定をサポートします。
           </p>
         </li>
         <li class="essence-card">
@@ -235,35 +204,6 @@ const cantDo = [
     </div>
   </Section>
 
-  <!-- ========== §3 Lv別の進め方 ========== -->
-  <Section size="l" background="default">
-    <div class="support-container">
-      <header class="sec-head">
-        <p class="sec-kicker">Lv別の進め方</p>
-        <h2 class="sec-title">あなたの会社の「現在地」によって、進め方が変わります。</h2>
-        <p class="sec-lead">
-          AI経営伴走支援は <strong>Lv1〜Lv4 を1サービス</strong>でカバーします。
-          初回ヒアリングと <a href="/diagnose/">AI経営診断</a> で現在地を特定し、それに合った Strategy フェーズを設計します。
-        </p>
-      </header>
-      <ul class="lv-flow">
-        {lvFlows.map((l) => (
-          <li class={`lv-card lv-card--${l.zone === "DX領域" ? "dx" : "ai"}`}>
-            <div class="lv-head">
-              <span class="lv-tag">{l.lv}</span>
-              <span class="lv-zone">{l.zone}</span>
-            </div>
-            <div class="lv-stage">{l.stage}</div>
-            <h3 class="lv-title">{l.title}</h3>
-            <p class="lv-body">{l.body}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="lv-note">
-        ※ 現在地の特定には <a href="/diagnose/">AI経営診断（無料・10問・3分）</a> をおすすめします。「どのLvから始めるか」「半年でどこまで進むか」を、初回ヒアリングで一緒に設計します。
-      </p>
-    </div>
-  </Section>
 
   <!-- ========== §4 3プラン比較表 ========== -->
   <Section size="l" background="warm">
@@ -273,7 +213,7 @@ const cantDo = [
         <h2 class="sec-title">3プランから、関わり方を選べます。</h2>
         <p class="sec-lead">
           稼働時間と関わり方で3段階。<strong>初期費用は ¥50,000 共通</strong>（初回ヒアリング含む）。
-          最低契約 1ヶ月から。<strong>いつでも解約可能</strong>です。価格は税別です。
+          最低契約 1ヶ月から。<strong>いつでも解約可能</strong>です。<strong>価格はすべて税抜</strong>で、¥6,000／時間 × 月の稼働時間です。
         </p>
       </header>
       <ul class="plan-grid">
@@ -293,7 +233,7 @@ const cantDo = [
             <ul class="plan-features">
               {p.features.map((f) => <li>{f}</li>)}
             </ul>
-            <a class="plan-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">このプランで相談する →</a>
+            <a class="plan-cta" href={CONSULT_PATH}>このプランで相談する →</a>
           </li>
         ))}
       </ul>
@@ -321,7 +261,7 @@ const cantDo = [
         <p class="case-placeholder-body">
           現状ご紹介できる軸：建築業／製造業／卸売業の中小規模（30〜200名）／請求・受発注・在庫管理のAI化／半年で社内担当者が新規業務にも自分でAIを組み込める状態へ。
         </p>
-        <a class="link-arrow" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">過去案件の詳細を聞く →</a>
+        <a class="link-arrow" href={CONSULT_PATH}>過去案件の詳細を聞く →</a>
       </div>
     </div>
   </Section>
@@ -355,12 +295,12 @@ const cantDo = [
     <div class="support-container final-cta">
       <h2 class="final-title">まずは現在地から、一緒に確かめませんか。</h2>
       <p class="final-lead">
-        無料個別相談は30分から。オンラインでも、千葉県印西市の事務所でも、御社訪問でも対応します。
+        無料個別相談は45分。Google Meet・電話・訪問から選べます。
         ヒアリングだけでお引き取りいただいても構いません。
       </p>
       <div class="final-ctas">
-        <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">無料個別相談を予約する</a>
-        <a class="btn btn-secondary btn-lg" href="/diagnose/">先に AI経営診断（10問・3分）を受ける</a>
+        <a class="btn btn-primary btn-lg" href={CONSULT_PATH}>無料個別相談（45分）について見る</a>
+        <a class="btn btn-secondary btn-lg" href="/diagnose/">事前シート（AI経営診断・10問・3分）</a>
       </div>
       <p class="final-note">
         ※ 初回ヒアリング時間は初期費用に含まれます（契約後）。相談だけならもちろん無料です。
@@ -649,81 +589,6 @@ const cantDo = [
   /* ============================================================
    * §3 Lv flow
    * ============================================================ */
-  .lv-flow {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-6) 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-4);
-  }
-  .lv-card {
-    padding: var(--space-6);
-    background: #fff;
-    border: 1px solid var(--color-border);
-    border-left-width: 4px;
-    border-radius: var(--radius-md);
-  }
-  .lv-card--dx {
-    border-left-color: #8A8270;
-  }
-  .lv-card--ai {
-    border-left-color: var(--color-accent);
-  }
-  .lv-head {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    margin-bottom: var(--space-2);
-  }
-  .lv-tag {
-    font-family: var(--font-en);
-    font-size: var(--text-body-sm);
-    font-weight: var(--weight-bold);
-    color: var(--color-primary);
-    padding: 2px 10px;
-    background: var(--color-bg-subtle);
-    border-radius: var(--radius-full);
-  }
-  .lv-zone {
-    font-size: var(--text-caption);
-    font-weight: var(--weight-semibold);
-    color: var(--color-text-muted);
-  }
-  .lv-card--dx .lv-zone { color: #4a4a55; }
-  .lv-card--ai .lv-zone { color: var(--color-accent); }
-
-  .lv-stage {
-    font-family: var(--font-jp-serif);
-    font-size: var(--text-body);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-1);
-  }
-  .lv-title {
-    font-family: var(--font-jp-serif);
-    font-size: var(--text-h3);
-    line-height: var(--leading-h3);
-    font-weight: var(--weight-bold);
-    color: var(--color-text);
-    margin: 0 0 var(--space-3) 0;
-  }
-  .lv-body {
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
-    color: var(--color-text-body);
-    margin: 0;
-  }
-  .lv-note {
-    font-size: var(--text-body-sm);
-    color: var(--color-text-muted);
-    text-align: center;
-    margin: 0;
-  }
-  .lv-note a {
-    color: var(--color-primary);
-    font-weight: var(--weight-semibold);
-    text-decoration: underline;
-  }
 
   /* ============================================================
    * §4 plan
@@ -1016,9 +881,6 @@ const cantDo = [
     .sec-title,
     .final-title {
       font-size: var(--text-h2);
-    }
-    .lv-flow {
-      grid-template-columns: 1fr;
     }
     .phase-flow {
       grid-template-columns: 1fr;

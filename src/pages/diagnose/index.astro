@@ -1,6 +1,8 @@
 ---
 /**
  * AI経営診断 v1.2（旧 DX診断 / 2026-05-03 改名）
+ * 2026-12-13: 無料個別相談の「事前シート」に位置づけ直し、結果のおすすめを ①②③ の1枚＋相談ボタンに作り直した
+ *   （Lv1・Lv2→①、Lv3→②（③も可）、Lv4→③。文言は menus.ts から渡す）
  * 試作 03_デザイン・アセット/試作/diagnose_v1.html を Astro 化（2026-04-28）
  * Layout（SiteHeader / SiteFooter）を共有することで他ページと統一感を確保。
  *
@@ -16,25 +18,35 @@
  *   - スタイル・スクリプトはそのまま is:global / is:inline で持ち込み
  */
 import Layout from "../../layouts/Layout.astro";
-import InlineIcon from "../../components/InlineIcon.astro";
+import { menus } from "../../data/menus";
+import { CONSULT_PATH } from "../../data/site";
+
+/** 結果画面に渡すメニューの文言（menus.ts が正本） */
+const menuCards = Object.fromEntries(
+  menus.map((m) => [
+    m.step === "①" ? "ojt" : m.step === "②" ? "engineer" : "support",
+    { step: m.step, name: m.name, summary: m.summary, href: m.href ?? "/", hrefLabel: m.hrefLabel ?? "詳細を見る" },
+  ]),
+);
+const diagnoseConfig = { menuCards, consultPath: CONSULT_PATH };
 ---
 
 <Layout
-  title="AI経営診断 — DX度＋AI経営までの距離がわかる｜ツミキAI"
-  description="10問・3分で自社のDX Lvと、AI経営まで残り何段かがわかる無料診断。メール登録不要。"
+  title="事前シート（AI経営診断） — 無料個別相談の前に｜ツミキAI"
+  description="無料個別相談（45分）の事前シート。10問・3分で自社のDX Lvと、AI経営まで残り何段かがわかります。記入は任意、メール登録不要。"
 >
   <main class="diagnose-page">
     <!-- ========== 画面1: イントロ ========== -->
     <div class="screen is-active" id="screen-intro">
       <section class="intro-hero">
         <div class="container">
-          <span class="eyebrow">所要 3分 / 10問</span>
+          <span class="eyebrow">無料個別相談の事前シート / 3分・10問</span>
           <h1>
             DX → AI経営、<br />
             <span class="accent">あと何段？</span>
           </h1>
           <p class="intro-lead">
-            10問に答えるだけで、自社の <strong>DX Lv（現在地）</strong> と、<strong>AI経営まで残り何段か</strong>がわかります。無料で、メール登録も不要です。
+            10問に答えるだけで、自社の <strong>DX Lv（現在地）</strong> と、<strong>AI経営まで残り何段か</strong>がわかります。無料で、メール登録も不要です。<br />無料個別相談（45分）の前に記入いただくと、当日はこの結果を見ながら話を進めます（記入は任意です）。
           </p>
           <button class="diag-btn diag-btn-accent diag-btn-lg" onclick="showScreen('quiz')">診断をはじめる</button>
           <div class="intro-meta">
@@ -138,28 +150,21 @@ import InlineIcon from "../../components/InlineIcon.astro";
           <!-- 処方箋 -->
           <div class="prescription">
             <div class="prescription-head">
-              <h2>ツミキAIの処方箋</h2>
-              <p>3つの始め方（A.経営者が先に学ぶ／B.組織に入れる／C.一緒に実行する）で、あなたの現在地に最適な入口を提案します。</p>
-              <p class="roadmap-hint">
-                <span class="roadmap-hint-icon" aria-hidden="true"><InlineIcon name="lightbulb" size={18} /></span>
-                <strong>どのLvでも、最初に <a href="/courses/roadmap/">ロードマップ講座（無料）</a> を読むと、4ステージ全体の地図が手に入ります。</strong>
-              </p>
+              <h2>この結果から、おすすめする次の一手</h2>
+              <p>AI経営への道のりは ① → ② → ③ の順に一段ずつ。どこから始めるかは、無料個別相談でこの結果を見ながら一緒に決めます。</p>
             </div>
             <div class="prescription-main" id="prescription-main">
               <!-- JS で描画 -->
-            </div>
-            <div class="prescription-sub" id="prescription-sub">
-              <!-- 残り2ステージを控えめに表示 -->
             </div>
           </div>
 
           <!-- 最終CTA -->
           <div class="final-cta">
-            <h2>まずは話を聞いてみませんか？</h2>
-            <p>千葉県印西市から、オンラインでも対面でも。無料相談は30分から。</p>
+            <h2>この結果を持って、相談してみませんか？</h2>
+            <p>無料個別相談は45分。Google Meet・電話・訪問から選べます。</p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-              <a class="diag-btn diag-btn-accent diag-btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform" target="_blank" rel="noopener noreferrer">無料相談を予約する</a>
-              <a class="diag-btn diag-btn-secondary diag-btn-lg" href="/#product-matrix">商品ラインナップを見る</a>
+              <a class="diag-btn diag-btn-accent diag-btn-lg" href="/consult/">無料個別相談（45分）について見る</a>
+              <a class="diag-btn diag-btn-secondary diag-btn-lg" href="/#road">①②③ の道のりを見る</a>
             </div>
           </div>
 
@@ -769,32 +774,6 @@ import InlineIcon from "../../components/InlineIcon.astro";
     color: var(--color-text-body, #4B5563);
     margin: 0;
   }
-  .diagnose-page .roadmap-hint {
-    margin-top: 16px;
-    padding: 14px 20px;
-    background: #E6F4EA;
-    border-left: 4px solid #2E7D32;
-    border-radius: 6px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: #1B5E20;
-    text-align: left;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .diagnose-page .roadmap-hint-icon {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    color: #2E7D32;
-    margin-top: 2px;
-  }
-  .diagnose-page .roadmap-hint a {
-    color: #1B5E20;
-    font-weight: 700;
-    text-decoration: underline;
-  }
   .diagnose-page .prescription-main {
     background: #fff;
     border: 2px solid var(--color-accent, #FF6B35);
@@ -834,54 +813,12 @@ import InlineIcon from "../../components/InlineIcon.astro";
     color: var(--color-text-body, #4B5563);
     margin: 0 0 24px;
   }
-  .diagnose-page .prescription-main .price {
-    font-family: var(--font-en, "Inter");
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--color-accent, #FF6B35);
-    margin-bottom: 24px;
-  }
-  .diagnose-page .prescription-main .price .unit {
-    font-size: 14px;
-    color: var(--color-text-muted, #6C757D);
-    font-weight: 500;
-    margin-left: 6px;
-  }
   .diagnose-page .prescription-cta {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
   }
 
-  .diagnose-page .prescription-sub {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-  .diagnose-page .prescription-sub-card {
-    background: var(--color-bg-warm, #FAF7F2);
-    border: 1px solid var(--color-border, #E5E7EB);
-    border-radius: var(--radius-md, 10px);
-    padding: 20px;
-  }
-  .diagnose-page .prescription-sub-card .stage-tag {
-    font-size: 11px;
-    color: var(--color-text-muted, #6C757D);
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
-  }
-  .diagnose-page .prescription-sub-card h4 {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 0 0 6px 0;
-    color: var(--color-text, #1A3A5F);
-  }
-  .diagnose-page .prescription-sub-card p {
-    font-size: 13px;
-    color: var(--color-text-muted, #6C757D);
-    margin: 0;
-    line-height: 1.6;
-  }
 
   /* 最終CTA */
   .diagnose-page .final-cta {
@@ -946,12 +883,12 @@ import InlineIcon from "../../components/InlineIcon.astro";
     .diagnose-page .result-grid { grid-template-columns: 1fr; }
     .diagnose-page .prescription-main { padding: 28px 20px; }
     .diagnose-page .prescription-main h3 { font-size: 19px; }
-    .diagnose-page .prescription-sub { grid-template-columns: 1fr; }
     .diagnose-page .final-cta { padding: 40px 24px; }
     .diagnose-page .final-cta h2 { font-size: 22px; }
   }
 </style>
 
+<script is:inline set:html={`window.DIAGNOSE_CONFIG = ${JSON.stringify(diagnoseConfig)};`} />
 <script is:inline>
   // ============ 設問データ ============
   const QUESTIONS = [
@@ -985,7 +922,7 @@ import InlineIcon from "../../components/InlineIcon.astro";
         'まず1部門だけ、ファイルをクラウドに移す（スモールスタート）',
         'Gemini / Copilot で要約・下書き・検索を日常業務に混ぜる'
       ],
-      prescription: { learn: 'Lv1', deploy: 'TR1', execute: 'B' }
+      recommend: 'ojt'
     },
     2: {
       name: 'Lv 2',
@@ -997,7 +934,7 @@ import InlineIcon from "../../components/InlineIcon.astro";
         'データ・情報の置き場を共通化(誰でも同じ情報にたどり着ける)',
         '業務棚卸し — やめる／AIに任せる／人がやる を仕分け'
       ],
-      prescription: { learn: 'Lv2', deploy: 'TR2', execute: 'B' }
+      recommend: 'ojt'
     },
     3: {
       name: 'Lv 3',
@@ -1007,9 +944,9 @@ import InlineIcon from "../../components/InlineIcon.astro";
       actions: [
         '基幹系ツールを API・MCP対応基準で再選定する',
         'Claude Code / API連携で部門データを経営判断に接続する',
-        '組織役割設計 — 選定・運用・教育の社外CTO機能をどう埋めるか'
+        '組織の役割設計 — 選定・運用・教育を社内の誰が担うかを決める'
       ],
-      prescription: { learn: 'Lv3', execute: 'B' }
+      recommend: 'engineer', alsoSupport: true
     },
     4: {
       name: 'Lv 4',
@@ -1021,7 +958,7 @@ import InlineIcon from "../../components/InlineIcon.astro";
         '新規業務も内製で即AI組込（事業立ち上げのスピードが跳ねる）',
         'AIと組織が共進化する運営モデル → ツミキAIから自走'
       ],
-      prescription: { learn: 'Lv4', execute: 'B' }
+      recommend: 'support'
     }
   };
 
@@ -1032,15 +969,6 @@ import InlineIcon from "../../components/InlineIcon.astro";
     it:   { title: 'まずはIT基盤と相談先の確保から', desc: 'クラウド基盤や詳しい相談先がない状態です。セキュリティ・拡張性の前提を整えつつ、「困ったときに聞ける人」を確保することで、DX の足場ができます。' }
   };
 
-  const PRODUCTS = {
-    Lv1: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'ロードマップ講座（無料）＋ Lv1講座（メンバーシップ）', stageTag: 'STAGE ❶ 土台を組む', price: '無料 + 月3,000', priceUnit: '円（経営者メンバーシップで Lv1〜Lv4 全講座読み放題 / GWS・MS365版同梱）', desc: 'まず無料のロードマップ講座で全体像を掴み、メンバーシップ加入で Lv1講座から読み始め "Lv2到達チェックリスト7項目" を具体化。経営者自身が「何から手をつければいいか」を自分の言葉で語れる状態を作ります。', primaryCta: 'ロードマップ講座を読む', secondaryCta: 'Lv1講座の詳細', primaryHref: '/courses/roadmap/', secondaryHref: '/courses/lv1/' },
-    Lv2: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv2講座（Lv1未読ならロードマップ講座と併読）', stageTag: 'STAGE ❷ 活用を広げる', price: '月 3,000', priceUnit: '円（経営者メンバーシップ・読了35分 / GWS・MS365版同梱）', desc: 'AI活用の全社底上げ／業務棚卸し／ミニアプリの型を、読了35分で経営者自身が掴める note 有料記事。メンバーシップ加入で Lv1〜Lv4 全講座が読み放題に。Lv3到達チェックリストを卒業条件として掲載。', primaryCta: 'Lv2講座の詳細', secondaryCta: 'ロードマップ講座（無料）', primaryHref: '/courses/lv2/', secondaryHref: '/courses/roadmap/' },
-    Lv3: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv3講座（★副読本）＋ AI経営伴走支援（戦略再設計フェーズ）', stageTag: 'STAGE ❸ 戦略を描く', price: '月3,000 + 月10〜30万', priceUnit: '（Lv3講座はメンバーシップ・伴走支援副読本／伴走支援は C カテゴリ主力）', desc: 'Lv3は講義で完結しない領域です。メンバーシップ加入のLv3講座で戦略原則を押さえてから、AI経営伴走支援（戦略再設計フェーズ）で基幹系再選定／組織役割設計を自社の文脈で実装していきます。', primaryCta: '★ AI経営伴走支援の無料相談', secondaryCta: 'Lv3講座（副読本）の詳細', primaryHref: '/support/', secondaryHref: '/courses/lv3/' },
-    Lv4: { category: 'A', catLabel: 'A. 経営者が先に学ぶ', name: 'Lv4講座（事例集）＋ AI経営伴走支援', stageTag: 'STAGE ❹ AI経営へ', price: '月3,000 + 月10〜30万', priceUnit: '（Lv4講座はメンバーシップ・事例集／伴走支援は C カテゴリ主力）', desc: 'Lv4はvisionと事例集の領域。Lv4講座は AI経営伴走支援を自走した会社のインタビュー集として設計されており、「自社が次に何を目指せば良いか」の参照点になります。本格的な内製化にはAI経営伴走支援を。', primaryCta: '★ AI経営伴走支援の無料相談', secondaryCta: 'Lv4講座（事例集）の詳細', primaryHref: '/support/', secondaryHref: '/courses/lv4/' },
-    TR1: { category: 'B', catLabel: 'B. 組織に入れる', name: '❶入門研修（担当者向け）', stageTag: 'STAGE ❶ 土台を組む', price: '10', priceUnit: '万円 / 半日', desc: '担当者チームが集まって受講する半日研修。Claude・ChatGPT基礎と個人プロンプト集を一気に作ります。経営者が「組織に共通言語を入れたい」タイミングで。', primaryCta: '入門研修の詳細', secondaryCta: '研修プログラム一覧', primaryHref: '/training/', secondaryHref: '/training/' },
-    TR2: { category: 'B', catLabel: 'B. 組織に入れる', name: '❷実践研修（担当者向け）', stageTag: 'STAGE ❷ 活用を広げる', price: '25', priceUnit: '万円 / 日', desc: 'チーム向け1日研修。共通プロンプト＋GAS入門で、現場が自走できる状態を作ります。Lv2で組織展開を本格化するタイミングで。', primaryCta: '実践研修の詳細', secondaryCta: '研修プログラム一覧', primaryHref: '/training/', secondaryHref: '/training/' },
-    B: { category: 'C', catLabel: 'C. 一緒に実行する', name: '★ AI経営伴走支援（主力）', stageTag: 'Lv1-Lv4 共通 / 現在地に応じた進め方', price: '月 10〜30', priceUnit: '万円 / 半年で自走', desc: '社外CTOとして戦略→実装→運用→自走まで一気通貫で伴走します。Lv1なら導入設計・初期学習、Lv2なら業務棚卸し・全社展開、Lv3なら基幹系再選定・組織役割設計、Lv4なら自律運用と内製化──現在地に応じた進め方で、最終的にAI経営の会社まで持っていきます。', primaryCta: '無料個別相談を予約する', secondaryCta: 'AI経営伴走支援の詳細', primaryHref: 'https://docs.google.com/forms/d/e/1FAIpQLSd1yUsmc94ZTZ_MqR3tLVXDWlCaOmLIYxt3o2BqSb-AVF83gg/viewform', secondaryHref: '/support/' }
-  };
 
   const STAGES = [
     { num: '❶', label: 'STAGE 1', name: '土台を組む', zone: 'dx', zoneLabel: 'DX領域' },
@@ -1171,57 +1099,23 @@ import InlineIcon from "../../components/InlineIcon.astro";
       listEl.appendChild(li);
     });
 
-    const prescription = levelData.prescription;
-    const mainProduct = PRODUCTS[prescription.learn];
+    const cfg = window.DIAGNOSE_CONFIG;
+    const card = cfg.menuCards[levelData.recommend];
+    const supportCard = cfg.menuCards.support;
+    const alsoHtml = levelData.alsoSupport
+      ? `<p>経営と現場をまとめて進めたい場合は、<a href="${supportCard.href}">${supportCard.step} ${supportCard.name}</a> と組み合わせることもできます。</p>`
+      : '';
     document.getElementById('prescription-main').innerHTML = `
-      <div class="prescription-badge">${mainProduct.catLabel} — 主推奨</div>
-      <div class="stage-tag">${mainProduct.stageTag}</div>
-      <h3>${mainProduct.name}</h3>
-      <div class="price">${mainProduct.price}<span class="unit">${mainProduct.priceUnit}</span></div>
-      <p>${mainProduct.desc}</p>
+      <div class="prescription-badge">おすすめ</div>
+      <div class="stage-tag">AI経営への道のり</div>
+      <h3>${card.step} ${card.name}</h3>
+      <p>${card.summary}</p>
+      ${alsoHtml}
       <div class="prescription-cta">
-        <a class="diag-btn diag-btn-accent" href="${mainProduct.primaryHref}" ${mainProduct.primaryHref.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${mainProduct.primaryCta}</a>
-        <a class="diag-btn diag-btn-secondary" href="${mainProduct.secondaryHref}" ${mainProduct.secondaryHref.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${mainProduct.secondaryCta}</a>
+        <a class="diag-btn diag-btn-accent" href="${cfg.consultPath}">この結果を持って無料個別相談へ</a>
+        <a class="diag-btn diag-btn-secondary" href="${card.href}">${card.hrefLabel}</a>
       </div>
     `;
-
-    let subHtml = '';
-    if (prescription.deploy) {
-      const p = PRODUCTS[prescription.deploy];
-      subHtml += `
-        <div class="prescription-sub-card">
-          <div class="stage-tag">${p.catLabel}</div>
-          <h4>${p.name}</h4>
-          <p>${p.desc}</p>
-          <p style="font-size:12px;color:var(--color-text-muted, #6C757D);margin-top:8px;">
-            <strong>${p.price}${p.priceUnit}</strong>
-          </p>
-        </div>
-      `;
-    }
-    if (prescription.execute) {
-      const p = PRODUCTS[prescription.execute];
-      subHtml += `
-        <div class="prescription-sub-card">
-          <div class="stage-tag">${p.catLabel}</div>
-          <h4>${p.name}</h4>
-          <p>${p.desc}</p>
-          <p style="font-size:12px;color:var(--color-text-muted, #6C757D);margin-top:8px;">
-            <strong>${p.price}${p.priceUnit}</strong>
-          </p>
-        </div>
-      `;
-    }
-    if (!prescription.deploy) {
-      subHtml += `
-        <div class="prescription-sub-card" style="opacity:0.7;">
-          <div class="stage-tag">B. 組織に入れる</div>
-          <h4>担当者向け研修は❶❷まで</h4>
-          <p>Lv3-4は経営者自身が学ぶ（A）／一緒に実行する（C）フェーズです。担当者向け研修は Lv1-2 の段階でご利用ください。</p>
-        </div>
-      `;
-    }
-    document.getElementById('prescription-sub').innerHTML = subHtml;
 
     showScreen('result');
   }

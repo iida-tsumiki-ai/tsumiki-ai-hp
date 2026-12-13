@@ -1,0 +1,99 @@
+---
+/**
+ * /consult/ — 無料個別相談（45分）（2026-12 新設）
+ * 設計書: docs/superpowers/specs/2026-12-13-site-redesign-design.md §5.5
+ * サイト内の申込ボタンはすべてここに集め、Google フォーム（CONSULT_URL）はこのページからだけ開く。
+ */
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/service-page.css";
+import { CONSULT_URL, CONSULT_STEPS } from "../../data/site";
+import { menus } from "../../data/menus";
+---
+
+<Layout
+  title="無料個別相談（45分） — ツミキAI"
+  description="ツミキAIの無料個別相談（45分）。今どこにいて、AI経営まであと何段かを一緒に確かめます。営業トークはしません。"
+>
+  <div class="svc">
+    <section class="page-section page-section--warm">
+      <div class="page-container hero">
+        <p class="kicker">無料個別相談</p>
+        <h1 class="hero-title">無料個別相談（45分）</h1>
+        <p class="hero-lead">
+          <strong>今どこにいて、AI経営まであと何段か</strong>を一緒に確かめる場です。<br />
+          営業トークはしません。相談後にしつこい営業連絡もしません。Google Meet・電話・訪問から選べます。
+        </p>
+        <div class="final-ctas" style="justify-content: flex-start; margin-top: var(--space-8);">
+          <a class="btn btn-primary btn-lg" href={CONSULT_URL} target="_blank" rel="noopener noreferrer">
+            申込フォームを開く（別タブ）
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-container">
+        <div class="sec-head">
+          <p class="sec-kicker">相談の流れ</p>
+          <h2 class="sec-title">3つのステップで進めます。</h2>
+        </div>
+        <ol class="cards">
+          {
+            CONSULT_STEPS.map((s) => (
+              <li class="card">
+                <span class="card-num">{s.num}</span>
+                <h3 class="card-title">{s.title}</h3>
+                <p class="card-body">{s.body}</p>
+                {s.link && (
+                  <a class="card-link" href={s.link.href}>
+                    {s.link.label} →
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="page-section page-section--subtle">
+      <div class="page-container">
+        <div class="sec-head">
+          <p class="sec-kicker">相談のあとに</p>
+          <h2 class="sec-title">相談でよく決まる、次の一手。</h2>
+          <p class="sec-lead">
+            AI経営への道のりは ① → ② → ③ の順に一段ずつ。どこから始めるかは、相談で一緒に決めます。
+          </p>
+        </div>
+        <ul class="cards">
+          {
+            menus.map((m) => (
+              <li class="card">
+                <span class="card-num">{m.step}</span>
+                <h3 class="card-title">{m.name}</h3>
+                <p class="card-body">{m.summary}</p>
+                {m.href && (
+                  <a class="card-link" href={m.href}>
+                    {m.hrefLabel ?? "詳細を見る"} →
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section page-section--warm">
+      <div class="page-container final">
+        <h2 class="final-title">まずは45分、話してみませんか。</h2>
+        <p class="final-lead">申込フォームを送っていただくと、3営業日以内に代表の飯田からご連絡します。</p>
+        <div class="final-ctas">
+          <a class="btn btn-primary btn-lg" href={CONSULT_URL} target="_blank" rel="noopener noreferrer">
+            無料個別相談（45分）を申し込む
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>

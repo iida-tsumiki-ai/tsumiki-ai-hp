@@ -6,28 +6,9 @@
  *   - 入口は無料個別相談ひとつに寄せる
  *   - AI経営診断は独立した入口ボタンにせず、相談前の「事前シート」として相談の中に置く
  */
-import { CONSULT_PATH } from "../data/site";
+import { CONSULT_PATH, CONSULT_STEPS } from "../data/site";
 
-type Step = { num: string; title: string; body: string; link?: { href: string; label: string } };
-
-const steps: Step[] = [
-  {
-    num: "01",
-    title: "事前シート",
-    body: "相談の前に、10問・3分の「AI経営診断」を事前シートとしてご用意しています。当日はその結果を見ながら話を進めます。",
-    link: { href: "/diagnose/", label: "事前シート（AI経営診断）を見る" },
-  },
-  {
-    num: "02",
-    title: "45分の相談",
-    body: "いまどの段にいるのか、AI経営まであと何段あるのかを一緒に確かめます。困りごとの言語化から始めて大丈夫です。",
-  },
-  {
-    num: "03",
-    title: "次の一手を持ち帰る",
-    body: "次の段に進むために、何から手をつけるかを整理してお渡しします。必要であれば、下の ①〜③ のどこから始めるのが合うかもお伝えします。",
-  },
-];
+const steps = CONSULT_STEPS;
 ---
 
 <div class="consult-block">

@@ -1,0 +1,238 @@
+/**
+ * service-page.css — 新しいサービス系ページ（/consult/・/services/ojt/・/services/engineer/）の共通スタイル
+ * 2026-12 再編。about ページの見た目（page-section / sec-* / btn）に揃える。
+ * すべて .svc の中だけに効かせる。
+ */
+
+.svc .page-section {
+  width: 100%;
+  padding-top: var(--section-py-desktop);
+  padding-bottom: var(--section-py-desktop);
+}
+.svc .page-section--subtle { background: var(--color-bg-subtle); }
+.svc .page-section--warm { background: var(--color-bg-warm); }
+@media (max-width: 768px) {
+  .svc .page-section { padding-top: var(--section-py-mobile); padding-bottom: var(--section-py-mobile); }
+}
+.svc .page-container {
+  max-width: var(--container-lg);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* 見出しまわり */
+.svc .kicker,
+.svc .sec-kicker {
+  font-family: var(--font-en);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-3) 0;
+}
+.svc .hero { max-width: 880px; }
+.svc .hero-title {
+  font-family: var(--font-jp-serif);
+  font-size: min(var(--text-display), 7.4vw);
+  line-height: var(--leading-display);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-6) 0;
+}
+.svc .hero-step { color: var(--color-accent); margin-right: 0.2em; }
+.svc .hero-lead,
+.svc .sec-lead {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--color-text-body);
+  max-width: 720px;
+  margin: 0;
+}
+.svc .hero-lead strong,
+.svc .sec-lead strong { color: var(--color-text); font-weight: var(--weight-semibold); }
+.svc .sec-head { max-width: 720px; margin: 0 0 var(--space-8) 0; }
+.svc .sec-title {
+  font-family: var(--font-jp-serif);
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+
+/* 概要（対象・料金など） */
+.svc .facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-8) 0 0 0;
+  padding: 0;
+}
+.svc .fact {
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.svc .fact dt {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-1) 0;
+}
+.svc .fact dd {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+.svc .fact dd.is-tbd { color: var(--color-text-muted); font-weight: var(--weight-regular, 400); }
+
+/* カードの並び */
+.svc .cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.svc .cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.svc .card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.svc .card-num {
+  font-family: var(--font-en);
+  font-weight: var(--weight-bold);
+  color: var(--color-accent);
+}
+.svc .card-title {
+  font-family: var(--font-jp-serif);
+  font-size: var(--text-h4, 1.25rem);
+  line-height: 1.5;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  margin: 0;
+}
+.svc .card-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-body);
+  margin: 0;
+}
+.svc .card-link {
+  margin-top: auto;
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.svc .card-link:hover { color: var(--color-accent); }
+@media (max-width: 900px) {
+  .svc .cards,
+  .svc .cards--2 { grid-template-columns: 1fr; }
+}
+
+/* 卒業の目安 */
+.svc .graduation {
+  max-width: 760px;
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-bg);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+.svc .graduation-label {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  margin: 0 0 var(--space-2) 0;
+}
+.svc .graduation-text {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* 回ごとの表 */
+.svc .sessions {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.svc .sessions th,
+.svc .sessions td {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  line-height: var(--leading-body);
+}
+.svc .sessions thead th {
+  background: var(--color-bg-subtle);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+.svc .sessions .session-no {
+  white-space: nowrap;
+  font-family: var(--font-en);
+  font-weight: var(--weight-bold);
+  color: var(--color-accent);
+}
+.svc .sessions .session-title { display: block; font-weight: var(--weight-semibold); color: var(--color-text); }
+@media (max-width: 768px) {
+  .svc .sessions thead { display: none; }
+  .svc .sessions,
+  .svc .sessions tbody,
+  .svc .sessions tr,
+  .svc .sessions td { display: block; width: 100%; }
+  .svc .sessions tr { border-bottom: 1px solid var(--color-border); padding: var(--space-3) 0; }
+  .svc .sessions td { border: 0; padding: var(--space-1) var(--space-4); }
+  .svc .sessions td[data-label]::before {
+    content: attr(data-label) "：";
+    color: var(--color-text-muted);
+    font-size: var(--text-caption);
+  }
+}
+
+/* 箇条書き */
+.svc .plain-list {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: var(--leading-body-lg);
+  color: var(--color-text-body);
+}
+.svc .plain-list li + li { margin-top: var(--space-2); }
+.svc .note {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  margin: var(--space-4) 0 0 0;
+}
+
+/* 最後の申込 */
+.svc .final { text-align: center; max-width: 760px; }
+.svc .final-title {
+  font-family: var(--font-jp-serif);
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  margin: 0 0 var(--space-4) 0;
+}
+.svc .final-lead {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--color-text-body);
+  margin: 0 0 var(--space-6) 0;
+}
+.svc .final-ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; }
+.svc .btn-lg { padding: var(--space-4) var(--space-8); font-size: var(--text-body-lg); }
+@media (max-width: 480px) {
+  .svc .btn-lg { width: 100%; white-space: normal; }
+}
